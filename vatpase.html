@@ -17,6 +17,19 @@
 .stage .s{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
 .stage .s .n{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
 .stage .s h3{margin:4px 0 6px}
+#st-view{position:relative;width:100%;height:460px;background:#fff}
+#st-view canvas{border-radius:0}
+.stbar{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);padding:0 12px}
+.stbar button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;
+  color:var(--muted);text-align:left;padding:10px 12px;line-height:1.3;min-height:0}
+.stbar button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.stbar button b{display:block;font-size:13.5px;font-weight:600}
+.stbar button span{display:block;font-size:11.5px;color:var(--faint)}
+.stkey{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 20px;font-size:12px;color:var(--muted);
+  border-top:1px solid var(--line2)}
+.stkey i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;
+  border:1px solid rgba(0,0,0,.18)}
+.sterr{padding:28px 20px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -39,6 +52,25 @@
     <div id="fig"></div>
     <div class="card-foot">
       <b>A</b> The a subunit, drawn as eight TMDs with the length of each translocated segment marked. Three TMD pairs carry an exoplasmic loop of 50 aa or less, which is the geometry the EMC can insert; the TMD5–6 loop of 67 aa is long enough to need Sec61. <b>B</b> The other V0 subunits and the ER assembly factors. The two badge cells under each one give the mean log2 change over the conditions in which the EMC complex is lost, on the left, and over those in which it is altered or intact and therefore still present, on the right. The strip below them gives the value dataset by dataset, in the order set out in the key at the foot of the panel. <b>C</b> The order in which the parts come together, lumen up throughout, with ATP6AP1 and ATP6AP2 inside the c-ring rather than beside it.
+    </div>
+  </section>
+
+  <section class="card" id="structures">
+    <div class="card-head"><h2>The assembly series in three dimensions</h2>
+      <span class="small" id="st-state">Loading the viewer…</span></div>
+    <div class="stbar" id="st-tabs"></div>
+    <div id="st-view"></div>
+    <div class="stkey" id="st-key"></div>
+    <div class="card-foot">
+      Same colours as the figure, so a subunit keeps its identity from the topology diagram through to the
+      structure. The first three states are <i>S. cerevisiae</i>, from Wang, Bueler and Rubinstein 2023 PNAS
+      (<a href="https://doi.org/10.1073/pnas.2217181120">10.1073/pnas.2217181120</a>); the mature enzyme is human,
+      from Wang, Wu, Robinson, Wu and Fu 2020 Mol Cell
+      (<a href="https://doi.org/10.1016/j.molcel.2020.09.029">10.1016/j.molcel.2020.09.029</a>). The series
+      therefore crosses species, and orthologues are given the same colour on purpose: Vma12p is TMEM199,
+      Vma22p is CCDC115, Vma21p is VMA21. Yeast V0 has a third proteolipid, c', which is drawn in the c colour,
+      and two subunits with no human counterpart, Voa1p and f, which are left neutral. Structures are fetched
+      from the RCSB PDB when you select a state. Drag to rotate, scroll to zoom.
     </div>
   </section>
 
@@ -71,6 +103,7 @@
   </section>
 
 </div></main>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/topo.js"></script>
 <script>
@@ -116,6 +149,115 @@ EMC.header('vatpase.html');
   document.getElementById('rows').innerHTML =
     `<tr><td colspan="8" class="loading">Could not load the table (${EMC.esc(e.message)}).</td></tr>`;
 });
+// ---- assembly series viewer -------------------------------------------------
+// Chain ids are the deposited auth ids and differ between entries, so each state
+// carries its own map. Components use the figure palette.
+(() => {
+  const P = { a:'#C0DD97', c:'#F4C0D1', cdp:'#ED93B1', d:'#FBEAF0', e:'#97C459',
+              ap1:'#D3D1C7', ap2:'#B4B2A9', vma21:'#AFA9EC', tmem199:'#FAC775',
+              ccdc115:'#85B7EB', v1:'#F5C4B3', other:'#E8E6E0' };
+  const NAME = { a:'subunit a', c:"c (and yeast c')", cdp:'c\u2033', d:'d', e:'e',
+                 ap1:'ATP6AP1', ap2:'ATP6AP2', vma21:'VMA21 / Vma21p',
+                 tmem199:'TMEM199 / Vma12p', ccdc115:'CCDC115 / Vma22p',
+                 v1:'V1', other:'no counterpart in the figure' };
+  const RING = ['c','cdp'];
+
+  const STATES = [
+    { id:'8EAT', title:'Ring with Vma12-22p', sub:'yeast, V0 without a, e or f',
+      chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], other:['b'], cdp:['c'], d:['d'],
+               c:['g','h','i','j','k','l','m','n','o'] } },
+    { id:'8EAS', title:'V0 with Vma12-22p', sub:'yeast, a, e and f now recruited',
+      chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], a:['a'], other:['b','f'], cdp:['c'],
+               d:['d'], e:['e'], c:['g','h','i','j','k','l','m','n','o'] } },
+    { id:'8EAU', title:'V0 with Vma21p', sub:'yeast, Vma12-22p has left',
+      chains:{ a:['a'], other:['b','f'], cdp:['c'], d:['d'], e:['e'],
+               c:['g','h','i','j','k','l','m','n','o'], vma21:['P'] } },
+    { id:'6WM2', title:'Holoenzyme with V1', sub:'human, all factors gone',
+      chains:{ a:['R'], c:['1','2','3','4','5','6','7','8','9'], cdp:['0'], d:['Q'], e:['S'],
+               ap1:['U'], ap2:['V'], other:['T'],
+               v1:['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P'] },
+      drop:['X','Y','Z'] }
+  ];
+
+  const tabs = document.getElementById('st-tabs');
+  const host = document.getElementById('st-view');
+  const state = document.getElementById('st-state');
+  const key = document.getElementById('st-key');
+  if (!host || typeof $3Dmol === 'undefined') {
+    if (state) state.textContent = 'Viewer unavailable';
+    if (host) host.innerHTML = '<p class="sterr">The 3D viewer could not load. ' +
+      'The figure above shows the same subunits.</p>';
+    return;
+  }
+
+  const viewer = $3Dmol.createViewer(host, { backgroundColor: 'white' });
+  const cache = {};
+  let current = null;
+
+  // put the cytosol-to-lumen axis on screen +Y, so the lumen is up as in the figure
+  const orient = (model, st) => {
+    try {
+      const mid = (chains) => {
+        const at = model.selectedAtoms({ chain: chains });
+        if (!at.length) return null;
+        let x = 0, y = 0, z = 0;
+        at.forEach(a => { x += a.x; y += a.y; z += a.z; });
+        return [x / at.length, y / at.length, z / at.length];
+      };
+      const ring = mid(RING.flatMap(k => st.chains[k] || []));
+      const ref = mid(st.chains.v1 && st.chains.v1.length ? st.chains.v1 : (st.chains.d || []));
+      if (!ring || !ref) return;
+      let v = [ring[0] - ref[0], ring[1] - ref[1], ring[2] - ref[2]];
+      const n = Math.hypot(v[0], v[1], v[2]);
+      if (n < 1e-6) return;
+      v = v.map(q => q / n);
+      const ax = { x: -v[2], y: 0, z: v[0] };            // cross(v, (0,1,0))
+      const m = Math.hypot(ax.x, ax.y, ax.z);
+      if (m < 1e-6) return;
+      ax.x /= m; ax.z /= m;
+      viewer.rotate(Math.acos(Math.max(-1, Math.min(1, v[1]))) * 180 / Math.PI, ax);
+    } catch (e) { /* an odd starting angle is recoverable by dragging */ }
+  };
+
+  const draw = async (st) => {
+    current = st.id;
+    state.textContent = 'Fetching ' + st.id + '…';
+    try {
+      if (!cache[st.id]) {
+        const r = await fetch('https://files.rcsb.org/download/' + st.id + '.pdb');
+        if (!r.ok) throw new Error(st.id + ' ' + r.status);
+        cache[st.id] = await r.text();
+      }
+      if (current !== st.id) return;
+      viewer.clear();
+      const model = viewer.addModel(cache[st.id], 'pdb');
+      if (st.drop) viewer.setStyle({ chain: st.drop }, {});
+      Object.keys(st.chains).forEach(comp => {
+        viewer.setStyle({ chain: st.chains[comp] }, { cartoon: { color: P[comp] } });
+      });
+      viewer.zoomTo();
+      orient(model, st);
+      viewer.render();
+      state.innerHTML = 'PDB <a href="https://www.rcsb.org/structure/' + st.id + '">' + st.id + '</a>';
+      key.innerHTML = Object.keys(st.chains)
+        .map(c => '<span><i style="background:' + P[c] + '"></i>' + EMC.esc(NAME[c]) + '</span>').join('');
+    } catch (e) {
+      state.textContent = '';
+      host.innerHTML = '<p class="sterr">Could not load ' + EMC.esc(st.id) + ' from the PDB (' +
+        EMC.esc(e.message) + '). <a href="https://www.rcsb.org/structure/' + st.id + '">Open it at RCSB</a>.</p>';
+    }
+  };
+
+  tabs.innerHTML = STATES.map((s, i) =>
+    '<button data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><b>' + EMC.esc(s.title) +
+    '</b><span>' + EMC.esc(s.id) + ' · ' + EMC.esc(s.sub) + '</span></button>').join('');
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...tabs.children].forEach(c => c.classList.toggle('on', c === b));
+    draw(STATES[+b.dataset.i]);
+  });
+  draw(STATES[0]);
+})();
 </script>
 </body>
 </html>
