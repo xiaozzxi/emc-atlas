@@ -68,14 +68,15 @@
       (<a href="https://doi.org/10.1073/pnas.2217181120">10.1073/pnas.2217181120</a>); the mature enzyme is human,
       from Wang, Wu, Robinson, Wu and Fu 2020 Mol Cell
       (<a href="https://doi.org/10.1016/j.molcel.2020.09.029">10.1016/j.molcel.2020.09.029</a>). The series
-      therefore crosses species, and orthologues are given the same colour on purpose: Vma12p is TMEM199,
-      Vma22p is CCDC115, Vma21p is VMA21. The tabs follow the release of Vma12-22p rather than the
-      arrival of Vma21p: Vma21p binds from the rotor-ring stage onwards, the Vma12-22p intermediate
-      included, and is simply not resolved in the first two models, so it is TMEM199 and CCDC115 that
-      act transiently in the middle while VMA21 stays on until V1 docks. Hover any subunit to name it, or tick
+      therefore crosses species, and everything is named for its human counterpart: TMEM199 for Vma12p,
+      CCDC115 for Vma22p, VMA21 for Vma21p, ATP6AP1 for Voa1p and RNASEK for subunit f. The tabs follow
+      the release of TMEM199 and CCDC115 rather than the arrival of VMA21: VMA21 binds every assembly
+      intermediate that has a rotor ring, the TMEM199-CCDC115 one included, and is simply not resolved
+      in the first two models, so it is TMEM199 and CCDC115 that act transiently in the middle while
+      VMA21 stays on until V1 docks. Hover any subunit to name it, or tick
       "Label subunits" to name them all at once. Drag with the right button to move the model, with the
-      left to rotate, and scroll to zoom. Yeast V0 has a third proteolipid, c', which is drawn in the c colour,
-      and two subunits with no human counterpart, Voa1p and f, which are left neutral. Structures are fetched
+      left to rotate, and scroll to zoom. The yeast ring carries a third proteolipid, c', drawn in the
+      c colour, and subunit F, which is part of the TMEM199-CCDC115 complex here rather than of V1. Structures are fetched
       from the RCSB PDB when you select a state. Drag to rotate, scroll to zoom.
     </div>
   </section>
@@ -161,21 +162,22 @@ EMC.header('vatpase.html');
 (() => {
   const P = { a:'#C0DD97', c:'#F4C0D1', cdp:'#ED93B1', d:'#FBEAF0', e:'#97C459',
               ap1:'#D3D1C7', ap2:'#B4B2A9', vma21:'#AFA9EC', tmem199:'#FAC775',
-              ccdc115:'#85B7EB', v1:'#F5C4B3', rnasek:'#8FD0C4', other:'#E8E6E0' };
-  const NAME = { a:'subunit a', c:"c (and yeast c')", cdp:'c\u2033', d:'d', e:'e',
-                 ap1:'ATP6AP1 / Ac45 / Voa1p', ap2:'ATP6AP2', vma21:'VMA21 / Vma21p',
-                 tmem199:'TMEM199 / Vma12p', ccdc115:'CCDC115 / Vma22p',
-                 v1:'V1', rnasek:'RNASEK / yeast subunit f', other:'not in the figure' };
+              ccdc115:'#85B7EB', v1:'#F5C4B3', rnasek:'#8FD0C4', vmaf:'#C9DCF2', other:'#E8E6E0' };
+  const NAME = { a:'subunit a', c:'subunit c', cdp:'c\u2033', d:'subunit d', e:'subunit e',
+                 ap1:'ATP6AP1', ap2:'ATP6AP2', vma21:'VMA21',
+                 tmem199:'TMEM199', ccdc115:'CCDC115',
+                 v1:'V1', rnasek:'RNASEK', vmaf:'subunit F, bound with the factors',
+                 other:'not in the figure' };
   const RING = ['c','cdp'];
 
   const STATES = [
-    { id:'8EAT', title:'Ring, a not yet joined', sub:'yeast, Vma12-22p bound',
-      chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], ap1:['b'], cdp:['c'], d:['d'],
+    { id:'8EAT', title:'Ring, a not yet joined', sub:'yeast, TMEM199-CCDC115 bound',
+      chains:{ ccdc115:['A'], tmem199:['B'], vmaf:['F'], ap1:['b'], cdp:['c'], d:['d'],
                c:['g','h','i','j','k','l','m','n','o'] } },
-    { id:'8EAS', title:'a, e and f recruited', sub:'yeast, Vma12-22p still bound',
-      chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], a:['a'], ap1:['b'], rnasek:['f'],
+    { id:'8EAS', title:'a, e and RNASEK recruited', sub:'yeast, TMEM199-CCDC115 still bound',
+      chains:{ ccdc115:['A'], tmem199:['B'], vmaf:['F'], a:['a'], ap1:['b'], rnasek:['f'],
                cdp:['c'], d:['d'], e:['e'], c:['g','h','i','j','k','l','m','n','o'] } },
-    { id:'8EAU', title:'Vma12-22p released', sub:'yeast, Vma21p still bound',
+    { id:'8EAU', title:'TMEM199-CCDC115 released', sub:'yeast, VMA21 still bound',
       chains:{ a:['a'], ap1:['b'], rnasek:['f'], cdp:['c'], d:['d'], e:['e'],
                c:['g','h','i','j','k','l','m','n','o'], vma21:['p','P'] } },
     { id:'6WM2', title:'V1 docked, factors gone', sub:'human, the mature enzyme',

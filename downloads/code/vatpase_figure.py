@@ -67,9 +67,9 @@ ROLE = [
     ("RNASEK", "f", "V0", "counterpart of yeast subunit f; detected in one dataset only, so untested rather than unaffected"),
     ("ATP6AP1", "Ac45", "V0", "single TM, large lumenal domain, sits inside the c-ring"),
     ("ATP6AP2", "PRR", "V0", "single TM, large lumenal domain, sits inside the c-ring"),
-    ("TMEM199", "Vma12p", "ER factor", "ER assembly factor, leaves before the enzyme reaches the Golgi"),
-    ("CCDC115", "Vma22p", "ER factor", "ER assembly factor, partner of TMEM199"),
-    ("VMA21", "Vma21p", "ER factor", "ER assembly factor, cycles back to the ER"),
+    ("TMEM199", "", "ER factor", "ER assembly factor, leaves before the enzyme reaches the Golgi"),
+    ("CCDC115", "", "ER factor", "ER assembly factor, partner of TMEM199"),
+    ("VMA21", "", "ER factor", "ER assembly factor, cycles back to the ER"),
 ]
 
 HOVER_CSS = (
