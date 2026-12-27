@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMC perturbation proteomics: the V-ATPase</title>
+<meta name="description" content="How the V-ATPase membrane sector is built, which of its subunits fall when the EMC is lost, and which steps of its biogenesis the proteomics can and cannot separate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+<style>
+#fig svg{width:100%;height:auto;max-width:700px;display:block;margin:0 auto}
+#fig{padding:18px 20px 8px}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage .s{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.stage .s .n{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.stage .s h3{margin:4px 0 6px}
+</style>
+</head>
+<body>
+<main><div class="wrap">
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h1>The V-ATPase</h1>
+    <p class="lead">Of the thirteen genes that build the membrane sector of the V-ATPase, seven are measured in three or more of the datasets collected here and five of those fall when the EMC is lost. Two of the three ER assembly factors fall with them. This page puts the subunits, their topology and their fold changes in one picture, so that a subunit can be followed from how it is built to how it behaves when the EMC is gone.</p>
+    <p class="small">Every gene name in the figure is a link to that protein's page. Hovering a square in a heat strip gives the dataset and the value.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+      <a class="btn" href="downloads/EMC_VATPase_figure.svg" download>Figure (SVG)</a>
+      <a class="btn" href="ranking.html">Ranking</a>
+      <a class="btn" href="methods.html">Methods</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Subunits, topology and fold changes</h2>
+      <span class="small" id="figstate">Loading the figure…</span></div>
+    <div id="fig"></div>
+    <div class="card-foot">
+      <b>A</b> The a subunit, drawn as eight TMDs with the length of each translocated segment marked. Three TMD pairs carry an exoplasmic loop of 50 aa or less, which is the geometry the EMC can insert; the TMD5–6 loop of 67 aa is long enough to need Sec61. <b>B</b> The other V0 subunits and the ER assembly factors. The heat strip under each one gives the log2 change per dataset; the number in the badge above it is the atlas consensus score, which is on a different scale. <b>C</b> The order in which the parts come together, lumen up throughout, with ATP6AP1 and ATP6AP2 inside the c-ring rather than beside it.
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Components</h2>
+      <span class="small">Consensus score and mean log2 change, which are not the same quantity</span></div>
+    <div class="tbox"><table class="t" style="min-width:980px">
+      <thead><tr><th>Component</th><th>Where</th><th>Topology</th><th>EMC insertion class</th><th class="num">Score</th><th class="num">Mean log2</th><th class="num">Datasets</th><th>Role</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="loading">Loading…</td></tr></tbody>
+    </table></div>
+    <div class="card-foot">
+      <div class="tlegend" id="tleg"></div>
+      <p style="margin-top:8px"><b>Score</b> is the atlas consensus score: a confidence-damped, coverage- and orthology-weighted mean of z-scaled changes, pulled towards zero by a prior worth two datasets, as set out under <a href="methods.html">Methods</a>. It is not a fold change and is typically two to three times larger than one. <b>Mean log2</b> is the plain average of the measured log2 values, over the datasets counted in the last column. The heat strips in the figure are log2 values; the number inside each coloured badge in the figure is the score.</p>
+      <p style="margin-top:8px">The a3 isoform <a href="protein.html?p=Q13488">TCIRG1</a> has the same topology as a1 and falls by a similar amount; <a href="protein.html?p=Q9Y487">ATP6V0A2</a> is measured but not called. Values here are the snapshot the figure was drawn from; the protein pages hold the live values and the per-dataset detail.</p>
+    </div>
+  </section>
+
+  <section class="card pad" style="display:flex;flex-direction:column;gap:12px">
+    <h2>Which step is affected</h2>
+    <p class="small" style="max-width:880px">A steady-state proteome reports the amount of a protein that survives, not the step at which it was lost. Three steps would each produce the pattern above, and the datasets collected here do not separate them.</p>
+    <div class="stage">
+      <div class="s"><div class="n">Step 1</div><h3>Insertion</h3>
+        <p class="small">A subunit is not inserted into the ER membrane, and the unintegrated chain is degraded. Predicts that only subunits with EMC-compatible TMDs fall, and that the defect is visible in a cell-free insertion assay with no partners present.</p></div>
+      <div class="s"><div class="n">Step 2</div><h3>Assembly</h3>
+        <p class="small">A subunit is inserted normally but cannot be built into V0, and the orphan is degraded. Predicts normal insertion by protease protection, a shortened half-life, and partners falling together whether or not they have EMC-compatible TMDs.</p></div>
+      <div class="s"><div class="n">Step 3</div><h3>Both</h3>
+        <p class="small">The EMC inserts some subunits and holds others until their partner arrives. Predicts a split: insertion-dependent subunits rescued by a variant that does not need the EMC to insert, assembly-dependent ones not rescued.</p></div>
+    </div>
+    <p class="small" style="max-width:880px">Partner co-variation does not discriminate, because subunits that are built together fall together under every account: ATP6V0A1 against ATP6V0D1 r = +0.97, ATP6AP1 against ATP6AP2 r = +0.88. Nor does hydrophobicity, which shows no correlation with the size of the change in any topology class.</p>
+  </section>
+
+</div></main>
+<script src="assets/common.js"></script>
+<script src="assets/topo.js"></script>
+<script>
+EMC.header('vatpase.html');
+
+(async () => {
+  const el = document.getElementById('fig');
+  try {
+    const r = await fetch('assets/vatpase_figure.svg');
+    if (!r.ok) throw new Error('vatpase_figure.svg ' + r.status);
+    el.innerHTML = await r.text();
+    document.getElementById('figstate').textContent = 'Gene names are links';
+  } catch (e) {
+    el.innerHTML = `<p class="loading">Could not load the figure (${EMC.esc(e.message)}). ` +
+      `<a href="downloads/EMC_VATPase_figure.svg">Open it directly</a>.</p>`;
+    document.getElementById('figstate').textContent = '';
+  }
+})();
+
+(async () => {
+  const [V, T] = await Promise.all([EMC.getJSON('data/vatpase.json'), TOPO.load()]);
+  document.getElementById('tleg').innerHTML = TOPO.legend();
+  document.getElementById('rows').innerHTML = V.rows.map(r => {
+    const t = T[r.key] ? TOPO.unpack(T[r.key]) : null;
+    const cls = t ? TOPO.CLASS[t.c] : null;
+    const topo = t ? `<span title="${EMC.esc(TOPO.tip(t))}">${TOPO.svg(t, 1, 150)}</span>` :
+      '<span class="tiny">no TMD</span>';
+    const chip = cls ? `<span class="mchip ${cls.css}">${EMC.esc(TOPO.label(t))}</span>` :
+      '<span class="mchip sol">Soluble</span>';
+    const [bg, fg] = EMC.shade(r.score);
+    return `<tr>
+      <td><a href="protein.html?p=${encodeURIComponent(r.key)}" style="font-weight:600">${EMC.esc(r.gene)}</a>
+          <div class="tiny">${EMC.esc(r.short)}</div></td>
+      <td class="small">${EMC.esc(r.where)}</td>
+      <td>${topo}</td>
+      <td>${chip}</td>
+      <td class="num"><span class="sq" style="background:${bg};color:${fg};width:auto;padding:0 8px" title="Atlas consensus score, not a fold change">${EMC.fc(r.score)}</span></td>
+      <td class="num">${EMC.fc(r.meanlog2)}</td>
+      <td class="num">${r.n}</td>
+      <td class="small" style="min-width:280px">${EMC.esc(r.role)}</td></tr>`;
+  }).join('');
+})().catch(e => {
+  document.getElementById('rows').innerHTML =
+    `<tr><td colspan="8" class="loading">Could not load the table (${EMC.esc(e.message)}).</td></tr>`;
+});
+</script>
+</body>
+</html>
