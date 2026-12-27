@@ -161,11 +161,11 @@ EMC.header('vatpase.html');
 (() => {
   const P = { a:'#C0DD97', c:'#F4C0D1', cdp:'#ED93B1', d:'#FBEAF0', e:'#97C459',
               ap1:'#D3D1C7', ap2:'#B4B2A9', vma21:'#AFA9EC', tmem199:'#FAC775',
-              ccdc115:'#85B7EB', v1:'#F5C4B3', other:'#E8E6E0' };
+              ccdc115:'#85B7EB', v1:'#F5C4B3', rnasek:'#8FD0C4', other:'#E8E6E0' };
   const NAME = { a:'subunit a', c:"c (and yeast c')", cdp:'c\u2033', d:'d', e:'e',
                  ap1:'ATP6AP1 / Ac45 / Voa1p', ap2:'ATP6AP2', vma21:'VMA21 / Vma21p',
                  tmem199:'TMEM199 / Vma12p', ccdc115:'CCDC115 / Vma22p',
-                 v1:'V1', other:'RNASEK / yeast subunit f' };
+                 v1:'V1', rnasek:'RNASEK / yeast subunit f', other:'not in the figure' };
   const RING = ['c','cdp'];
 
   const STATES = [
@@ -173,14 +173,14 @@ EMC.header('vatpase.html');
       chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], ap1:['b'], cdp:['c'], d:['d'],
                c:['g','h','i','j','k','l','m','n','o'] } },
     { id:'8EAS', title:'a, e and f recruited', sub:'yeast, Vma12-22p still bound',
-      chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], a:['a'], ap1:['b'], other:['f'],
+      chains:{ ccdc115:['A'], tmem199:['B'], v1:['F'], a:['a'], ap1:['b'], rnasek:['f'],
                cdp:['c'], d:['d'], e:['e'], c:['g','h','i','j','k','l','m','n','o'] } },
     { id:'8EAU', title:'Vma12-22p released', sub:'yeast, Vma21p still bound',
-      chains:{ a:['a'], ap1:['b'], other:['f'], cdp:['c'], d:['d'], e:['e'],
+      chains:{ a:['a'], ap1:['b'], rnasek:['f'], cdp:['c'], d:['d'], e:['e'],
                c:['g','h','i','j','k','l','m','n','o'], vma21:['p','P'] } },
     { id:'6WM2', title:'V1 docked, factors gone', sub:'human, the mature enzyme',
       chains:{ a:['R'], c:['1','2','3','4','5','6','7','8','9'], cdp:['0'], d:['Q'], e:['S'],
-               ap1:['U'], ap2:['V'], other:['T'],
+               ap1:['U'], ap2:['V'], rnasek:['T'],
                v1:['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P'] },
       drop:['X','Y','Z'] }
   ];

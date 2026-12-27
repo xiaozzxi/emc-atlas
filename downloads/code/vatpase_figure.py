@@ -29,15 +29,15 @@ DATASETS = ["Stanton", "Shurtleff", "Tian", "Volkmar", "Shin",
             "Dong", "De Carvalho", "Marquez", "Bai", "Iyer"]
 
 # the ten strips in the order they appear in the file
-STRIP_ORDER = ["ATP6V0A1", "ATP6V0C", "ATP6V0B", "ATP6V0E1", "ATP6AP1",
-               "ATP6AP2", "TMEM199", "VMA21", "ATP6V0D1", "CCDC115"]
+STRIP_ORDER = ["ATP6V0A1", "ATP6V0C", "ATP6V0B", "ATP6V0E1", "RNASEK",
+               "ATP6AP1", "ATP6AP2", "ATP6V0D1", "TMEM199", "VMA21", "CCDC115"]
 
 # atlas keys are UniProt accessions
 KEY = {
     "ATP6V0A1": "Q93050", "ATP6V0C": "P27449", "ATP6V0B": "Q99437",
     "ATP6V0D1": "P61421", "ATP6V0E1": "O15342", "ATP6AP1": "Q15904",
     "ATP6AP2": "O75787", "TMEM199": "Q8N511", "CCDC115": "Q96NT0",
-    "VMA21": "Q3ZAQ7", "TCIRG1": "Q13488",
+    "VMA21": "Q3ZAQ7", "TCIRG1": "Q13488", "RNASEK": "Q6P5S7",
 }
 
 # label text in the figure -> genes it should link to, in the order they are written
@@ -45,6 +45,7 @@ LABELS = {
     "ATP6V0C (c)": ["ATP6V0C"],
     "ATP6V0B (c\u2033)": ["ATP6V0B"],
     "ATP6V0E1 (e)": ["ATP6V0E1"],
+    "RNASEK": ["RNASEK"],
     "ATP6V0D1 (d)": ["ATP6V0D1"],
     "ATP6AP1": ["ATP6AP1"],
     "ATP6AP2": ["ATP6AP2"],
@@ -63,6 +64,7 @@ ROLE = [
     ("ATP6V0B", "c\u2033", "V0", "one copy in the same ring"),
     ("ATP6V0D1", "d", "V0", "caps the ring on the cytosolic face and couples it to V1; no TMD"),
     ("ATP6V0E1", "e", "V0", "small V0 subunit, beside a"),
+    ("RNASEK", "f", "V0", "counterpart of yeast subunit f; detected in one dataset only, so untested rather than unaffected"),
     ("ATP6AP1", "Ac45", "V0", "single TM, large lumenal domain, sits inside the c-ring"),
     ("ATP6AP2", "PRR", "V0", "single TM, large lumenal domain, sits inside the c-ring"),
     ("TMEM199", "Vma12p", "ER factor", "ER assembly factor, leaves before the enzyme reaches the Golgi"),
