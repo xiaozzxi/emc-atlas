@@ -38,20 +38,20 @@
       <span class="small" id="figstate">Loading the figure…</span></div>
     <div id="fig"></div>
     <div class="card-foot">
-      <b>A</b> The a subunit, drawn as eight TMDs with the length of each translocated segment marked. Three TMD pairs carry an exoplasmic loop of 50 aa or less, which is the geometry the EMC can insert; the TMD5–6 loop of 67 aa is long enough to need Sec61. <b>B</b> The other V0 subunits and the ER assembly factors. The heat strip under each one gives the log2 change per dataset; the number in the badge above it is the atlas consensus score, which is on a different scale. <b>C</b> The order in which the parts come together, lumen up throughout, with ATP6AP1 and ATP6AP2 inside the c-ring rather than beside it.
+      <b>A</b> The a subunit, drawn as eight TMDs with the length of each translocated segment marked. Three TMD pairs carry an exoplasmic loop of 50 aa or less, which is the geometry the EMC can insert; the TMD5–6 loop of 67 aa is long enough to need Sec61. <b>B</b> The other V0 subunits and the ER assembly factors. The two badge cells under each one give the mean log2 change over the conditions in which the EMC complex is lost, on the left, and over those in which it is altered or intact and therefore still present, on the right. The strip below them gives the value dataset by dataset, in the order set out in the key at the foot of the panel. <b>C</b> The order in which the parts come together, lumen up throughout, with ATP6AP1 and ATP6AP2 inside the c-ring rather than beside it.
     </div>
   </section>
 
   <section class="card">
     <div class="card-head"><h2>Components</h2>
-      <span class="small">Consensus score and mean log2 change, which are not the same quantity</span></div>
+      <span class="small">Hover a log2 cell for the number of conditions behind it</span></div>
     <div class="tbox"><table class="t" style="min-width:980px">
-      <thead><tr><th>Component</th><th>Where</th><th>Topology</th><th>EMC insertion class</th><th class="num">Score</th><th class="num">Mean log2</th><th class="num">Datasets</th><th>Role</th></tr></thead>
+      <thead><tr><th>Component</th><th>Where</th><th>Topology</th><th>EMC insertion class</th><th class="num">Score</th><th class="num">log2, EMC lost</th><th class="num">log2, EMC altered</th><th>Role</th></tr></thead>
       <tbody id="rows"><tr><td colspan="8" class="loading">Loading…</td></tr></tbody>
     </table></div>
     <div class="card-foot">
       <div class="tlegend" id="tleg"></div>
-      <p style="margin-top:8px"><b>Score</b> is the atlas consensus score: a confidence-damped, coverage- and orthology-weighted mean of z-scaled changes, pulled towards zero by a prior worth two datasets, as set out under <a href="methods.html">Methods</a>. It is not a fold change and is typically two to three times larger than one. <b>Mean log2</b> is the plain average of the measured log2 values, over the datasets counted in the last column. The heat strips in the figure are log2 values; the number inside each coloured badge in the figure is the score.</p>
+      <p style="margin-top:8px"><b>Score</b> is the atlas consensus score: a confidence-damped, coverage- and orthology-weighted mean of z-scaled changes, pulled towards zero by a prior worth two datasets, as set out under <a href="methods.html">Methods</a>. It is not a fold change and is typically two to three times larger than one, so it is kept out of the figure and shown only here, where its definition is a click away. The two <b>log2</b> columns are plain means over conditions, split by the complex call on the <a href="index.html">Datasets</a> page: lost when the subunits that were not perturbed fall two-fold or more, altered or intact otherwise. The split is made over conditions rather than datasets because one dataset can hold both, as Shurtleff does, where the EMC2 knockdown loses the complex and the EMC4 knockdown does not. These are the numbers in the figure badges. Note that the altered column still contains strong core-subunit perturbations alongside the EMC8 knockout, so it is not a read-out of the EMC8 condition on its own; for that, see the first square of each strip.</p>
       <p style="margin-top:8px">The a3 isoform <a href="protein.html?p=Q13488">TCIRG1</a> has the same topology as a1 and falls by a similar amount; <a href="protein.html?p=Q9Y487">ATP6V0A2</a> is measured but not called. Values here are the snapshot the figure was drawn from; the protein pages hold the live values and the per-dataset detail.</p>
     </div>
   </section>
@@ -108,8 +108,8 @@ EMC.header('vatpase.html');
       <td>${topo}</td>
       <td>${chip}</td>
       <td class="num"><span class="sq" style="background:${bg};color:${fg};width:auto;padding:0 8px" title="Atlas consensus score, not a fold change">${EMC.fc(r.score)}</span></td>
-      <td class="num">${EMC.fc(r.meanlog2)}</td>
-      <td class="num">${r.n}</td>
+      <td class="num" title="${r.n_lost} condition${r.n_lost === 1 ? '' : 's'} in which the EMC complex is called lost">${EMC.fc(r.lost)}</td>
+      <td class="num" title="${r.n_altered} condition${r.n_altered === 1 ? '' : 's'} in which the complex is called altered or intact">${EMC.fc(r.altered)}</td>
       <td class="small" style="min-width:280px">${EMC.esc(r.role)}</td></tr>`;
   }).join('');
 })().catch(e => {

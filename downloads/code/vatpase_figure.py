@@ -155,6 +155,9 @@ def main():
         if d is None:
             sys.exit(f"{gene} is missing from {data.name}")
         seen = [x for x in d["v"] if x is not None]
+        if "lost" not in d:
+            sys.exit("strip data has no complex-call badges; "
+                     "run EMC_VATPase_strip_data_build.py first")
         rows.append({
             "gene": gene, "key": KEY[gene], "short": short, "where": where,
             "role": role,
@@ -163,6 +166,10 @@ def main():
             # The mean log2 is computed here so the two are never shown as one number.
             "score": d["s"],
             "meanlog2": round(sum(seen) / len(seen), 2) if seen else None,
+            # the two badge values, means over conditions grouped by the atlas
+            # complex call, written by EMC_VATPase_strip_data_build.py
+            "lost": d.get("lost"), "n_lost": d.get("n_lost"),
+            "altered": d.get("altered"), "n_altered": d.get("n_altered"),
             "v": d["v"], "n": len(seen),
         })
     out = {"datasets": DATASETS, "source": src.name, "rows": rows}
