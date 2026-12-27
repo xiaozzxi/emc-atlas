@@ -57,7 +57,8 @@
 
   <section class="card" id="structures">
     <div class="card-head"><h2>The assembly series in three dimensions</h2>
-      <span class="small" id="st-state">Loading the viewer…</span></div>
+      <span class="small" id="st-state">Loading the viewer…</span>
+      <label class="check" style="font-size:13px;min-height:0"><input type="checkbox" id="st-labels"> Label subunits</label></div>
     <div class="stbar" id="st-tabs"></div>
     <div id="st-view"></div>
     <div class="stkey" id="st-key"></div>
@@ -71,8 +72,9 @@
       Vma22p is CCDC115, Vma21p is VMA21. The tabs follow the release of Vma12-22p rather than the
       arrival of Vma21p: Vma21p binds from the rotor-ring stage onwards, the Vma12-22p intermediate
       included, and is simply not resolved in the first two models, so it is TMEM199 and CCDC115 that
-      act transiently in the middle while VMA21 stays on until V1 docks. Drag with the right button to
-      move the model, with the left to rotate, and scroll to zoom. Yeast V0 has a third proteolipid, c', which is drawn in the c colour,
+      act transiently in the middle while VMA21 stays on until V1 docks. Hover any subunit to name it, or tick
+      "Label subunits" to name them all at once. Drag with the right button to move the model, with the
+      left to rotate, and scroll to zoom. Yeast V0 has a third proteolipid, c', which is drawn in the c colour,
       and two subunits with no human counterpart, Voa1p and f, which are left neutral. Structures are fetched
       from the RCSB PDB when you select a state. Drag to rotate, scroll to zoom.
     </div>
@@ -199,13 +201,45 @@ EMC.header('vatpase.html');
   let viewer;
   try {
     viewer = $3Dmol.createViewer(host, { backgroundColor: 'white',
+      hoverDuration: 120,
       mouseControls: { drag: [{ button: 'secondary', action: 'translate' }], wheel: 'zoom' } });
   } catch (e) {
-    viewer = $3Dmol.createViewer(host, { backgroundColor: 'white' });
+    viewer = $3Dmol.createViewer(host, { backgroundColor: 'white', hoverDuration: 120 });
   }
   host.addEventListener('contextmenu', e => e.preventDefault());
   const cache = {};
-  let current = null;
+  let current = null, hoverLabel = null, subunitLabels = [], chainName = {};
+  const LAB = { backgroundColor: '#1b1f24', backgroundOpacity: 0.85, fontColor: 'white',
+                fontSize: 11, borderThickness: 0, inFront: true };
+
+  const dropHover = () => {
+    if (hoverLabel) { viewer.removeLabel(hoverLabel); hoverLabel = null; }
+  };
+  const dropSubunitLabels = () => {
+    subunitLabels.forEach(l => viewer.removeLabel(l));
+    subunitLabels = [];
+  };
+  const centroid = (atoms) => {
+    let x = 0, y = 0, z = 0;
+    atoms.forEach(a => { x += a.x; y += a.y; z += a.z; });
+    return { x: x / atoms.length, y: y / atoms.length, z: z / atoms.length };
+  };
+  // one label per component rather than per chain, so the nine-copy c ring
+  // gets a single label instead of nine
+  const drawSubunitLabels = (model, st) => {
+    dropSubunitLabels();
+    const on = document.getElementById('st-labels');
+    if (on && on.checked) {
+      Object.keys(st.chains).forEach(comp => {
+        const at = model.selectedAtoms({ chain: st.chains[comp] });
+        if (at.length) {
+          subunitLabels.push(viewer.addLabel(NAME[comp],
+            Object.assign({ position: centroid(at) }, LAB)));
+        }
+      });
+    }
+    viewer.render();
+  };
 
   // put the cytosol-to-lumen axis on screen +Y, so the lumen is up as in the figure
   const orient = (model, st) => {
@@ -232,8 +266,11 @@ EMC.header('vatpase.html');
     } catch (e) { /* an odd starting angle is recoverable by dragging */ }
   };
 
+  let lastModel = null, lastState = null;
+
   const draw = async (st) => {
     current = st.id;
+    dropHover(); dropSubunitLabels();
     state.textContent = 'Fetching ' + st.id + '…';
     try {
       if (!cache[st.id]) {
@@ -250,6 +287,23 @@ EMC.header('vatpase.html');
       });
       viewer.zoomTo();
       orient(model, st);
+      chainName = {};
+      Object.keys(st.chains).forEach(comp =>
+        st.chains[comp].forEach(c => { chainName[c] = NAME[comp]; }));
+      hoverLabel = null; subunitLabels = [];
+      try {
+        viewer.setHoverable({}, true,
+          (atom, v) => {
+            const n = chainName[atom.chain];
+            if (!n || hoverLabel) return;
+            hoverLabel = v.addLabel(n + '  ·  chain ' + atom.chain,
+              Object.assign({ position: atom }, LAB));
+            v.render();
+          },
+          (atom, v) => { if (hoverLabel) { v.removeLabel(hoverLabel); hoverLabel = null; v.render(); } });
+      } catch (e) { /* hover is a convenience, not a requirement */ }
+      drawSubunitLabels(model, st);
+      lastModel = model; lastState = st;
       viewer.render();
       state.innerHTML = 'PDB <a href="https://www.rcsb.org/structure/' + st.id + '">' + st.id + '</a>';
       key.innerHTML = Object.keys(st.chains)
@@ -260,6 +314,11 @@ EMC.header('vatpase.html');
         EMC.esc(e.message) + '). <a href="https://www.rcsb.org/structure/' + st.id + '">Open it at RCSB</a>.</p>';
     }
   };
+
+  const toggle = document.getElementById('st-labels');
+  if (toggle) toggle.addEventListener('change', () => {
+    if (lastModel && lastState) drawSubunitLabels(lastModel, lastState);
+  });
 
   tabs.innerHTML = STATES.map((s, i) =>
     '<button data-i="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><b>' + EMC.esc(s.title) +
