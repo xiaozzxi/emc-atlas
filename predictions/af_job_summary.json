@@ -1,0 +1,3001 @@
+{
+ "source": "AlphaFold Server (AlphaFold 3), alphafoldserver.com",
+ "generated": "2026-12-28",
+ "run_by": "Wu Lab, Department of Biochemistry, University of Oxford",
+ "note": "Values extracted from the summary_confidences.json returned for each of the five models of each job. pae_min_angstrom is the smaller of the two off-diagonal chain_pair_pae_min entries. For the two jobs containing the whole EMC only the pairs involving TMEM199 and CCDC115 are listed; EMC-internal pairs were not part of any claim made from these runs.",
+ "terms": "This information is subject to AlphaFold Server Output Terms of Use found at alphafoldserver.com/output-terms. Non-commercial use only. Not for use in any automated system that predicts the binding or interaction of proteins with ligands or peptides.",
+ "jobs": [
+  {
+   "job": "TMEM199_CCDC115",
+   "fold_id": "24558358c1497769",
+   "seed": 91788246,
+   "seed_chosen": "auto",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "TMEM199",
+    "CCDC115"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.25,
+     "ptm": 0.31,
+     "ranking_score": 0.4,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.2,
+     "ptm": 0.29,
+     "ranking_score": 0.36,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.18,
+     "ptm": 0.28,
+     "ranking_score": 0.34,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.2,
+     "ptm": 0.28,
+     "ranking_score": 0.33,
+     "fraction_disordered": 0.22,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.2,
+     "ptm": 0.28,
+     "ranking_score": 0.32,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_CCDC115",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.13,
+     "chain_pair_iptm": 0.25
+    },
+    {
+     "job": "TMEM199_CCDC115",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 11.86,
+     "chain_pair_iptm": 0.2
+    },
+    {
+     "job": "TMEM199_CCDC115",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 12.96,
+     "chain_pair_iptm": 0.18
+    },
+    {
+     "job": "TMEM199_CCDC115",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.72,
+     "chain_pair_iptm": 0.2
+    },
+    {
+     "job": "TMEM199_CCDC115",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.48,
+     "chain_pair_iptm": 0.2
+    }
+   ]
+  },
+  {
+   "job": "TMEM199_CCDC115_seed101",
+   "fold_id": "71f06b1b7cf02ee5",
+   "seed": 101,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "TMEM199",
+    "CCDC115"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.21,
+     "ptm": 0.3,
+     "ranking_score": 0.37,
+     "fraction_disordered": 0.29,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.22,
+     "ptm": 0.3,
+     "ranking_score": 0.37,
+     "fraction_disordered": 0.26,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.23,
+     "ptm": 0.3,
+     "ranking_score": 0.36,
+     "fraction_disordered": 0.25,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.26,
+     "ptm": 0.33,
+     "ranking_score": 0.36,
+     "fraction_disordered": 0.18,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.23,
+     "ptm": 0.3,
+     "ranking_score": 0.34,
+     "fraction_disordered": 0.2,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_CCDC115_seed101",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 8.71,
+     "chain_pair_iptm": 0.21
+    },
+    {
+     "job": "TMEM199_CCDC115_seed101",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 8.39,
+     "chain_pair_iptm": 0.22
+    },
+    {
+     "job": "TMEM199_CCDC115_seed101",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 11.37,
+     "chain_pair_iptm": 0.23
+    },
+    {
+     "job": "TMEM199_CCDC115_seed101",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.11,
+     "chain_pair_iptm": 0.26
+    },
+    {
+     "job": "TMEM199_CCDC115_seed101",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 10.76,
+     "chain_pair_iptm": 0.23
+    }
+   ]
+  },
+  {
+   "job": "TMEM199_CCDC115_seed202",
+   "fold_id": "67cc93490674d37",
+   "seed": 202,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "TMEM199",
+    "CCDC115"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.21,
+     "ptm": 0.29,
+     "ranking_score": 0.36,
+     "fraction_disordered": 0.27,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.19,
+     "ptm": 0.28,
+     "ranking_score": 0.34,
+     "fraction_disordered": 0.27,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.19,
+     "ptm": 0.28,
+     "ranking_score": 0.34,
+     "fraction_disordered": 0.26,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.19,
+     "ptm": 0.28,
+     "ranking_score": 0.33,
+     "fraction_disordered": 0.23,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.2,
+     "ptm": 0.28,
+     "ranking_score": 0.32,
+     "fraction_disordered": 0.2,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_CCDC115_seed202",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 8.81,
+     "chain_pair_iptm": 0.21
+    },
+    {
+     "job": "TMEM199_CCDC115_seed202",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 8.61,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_seed202",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.18,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_seed202",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.02,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_seed202",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.21,
+     "chain_pair_iptm": 0.2
+    }
+   ]
+  },
+  {
+   "job": "TMEM199_CCDC115_seed303",
+   "fold_id": "5a5f5b7df589e698",
+   "seed": 303,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "TMEM199",
+    "CCDC115"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.2,
+     "ptm": 0.29,
+     "ranking_score": 0.36,
+     "fraction_disordered": 0.29,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.2,
+     "ptm": 0.29,
+     "ranking_score": 0.35,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.22,
+     "ptm": 0.3,
+     "ranking_score": 0.35,
+     "fraction_disordered": 0.21,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.18,
+     "ptm": 0.28,
+     "ranking_score": 0.32,
+     "fraction_disordered": 0.23,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.2,
+     "ptm": 0.28,
+     "ranking_score": 0.29,
+     "fraction_disordered": 0.16,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_CCDC115_seed303",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 8.85,
+     "chain_pair_iptm": 0.2
+    },
+    {
+     "job": "TMEM199_CCDC115_seed303",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.1,
+     "chain_pair_iptm": 0.2
+    },
+    {
+     "job": "TMEM199_CCDC115_seed303",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 7.8,
+     "chain_pair_iptm": 0.22
+    },
+    {
+     "job": "TMEM199_CCDC115_seed303",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 9.77,
+     "chain_pair_iptm": 0.18
+    },
+    {
+     "job": "TMEM199_CCDC115_seed303",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 11.97,
+     "chain_pair_iptm": 0.2
+    }
+   ]
+  },
+  {
+   "job": "yeast_Vma12_Vma22",
+   "fold_id": "1aac6e96089879d6",
+   "seed": 2094112137,
+   "seed_chosen": "auto",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "Vma12p",
+    "Vma22p"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.54,
+     "ptm": 0.5,
+     "ranking_score": 0.7,
+     "fraction_disordered": 0.33,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.53,
+     "ptm": 0.5,
+     "ranking_score": 0.68,
+     "fraction_disordered": 0.33,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.53,
+     "ptm": 0.5,
+     "ranking_score": 0.68,
+     "fraction_disordered": 0.3,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.51,
+     "ptm": 0.48,
+     "ranking_score": 0.67,
+     "fraction_disordered": 0.33,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.51,
+     "ptm": 0.49,
+     "ranking_score": 0.66,
+     "fraction_disordered": 0.32,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "yeast_Vma12_Vma22",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "Vma12p",
+     "protein_b": "Vma22p",
+     "pae_min_angstrom": 1.58,
+     "chain_pair_iptm": 0.54
+    },
+    {
+     "job": "yeast_Vma12_Vma22",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "Vma12p",
+     "protein_b": "Vma22p",
+     "pae_min_angstrom": 2.32,
+     "chain_pair_iptm": 0.53
+    },
+    {
+     "job": "yeast_Vma12_Vma22",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "Vma12p",
+     "protein_b": "Vma22p",
+     "pae_min_angstrom": 1.68,
+     "chain_pair_iptm": 0.53
+    },
+    {
+     "job": "yeast_Vma12_Vma22",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "Vma12p",
+     "protein_b": "Vma22p",
+     "pae_min_angstrom": 2.23,
+     "chain_pair_iptm": 0.51
+    },
+    {
+     "job": "yeast_Vma12_Vma22",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "Vma12p",
+     "protein_b": "Vma22p",
+     "pae_min_angstrom": 2.29,
+     "chain_pair_iptm": 0.51
+    }
+   ]
+  },
+  {
+   "job": "CCDC115_EMC8_seed101",
+   "fold_id": "3a677b15a18bce82",
+   "seed": 101,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "CCDC115",
+    "EMC8"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.11,
+     "ptm": 0.51,
+     "ranking_score": 0.26,
+     "fraction_disordered": 0.15,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.11,
+     "ptm": 0.51,
+     "ranking_score": 0.26,
+     "fraction_disordered": 0.14,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.11,
+     "ptm": 0.51,
+     "ranking_score": 0.26,
+     "fraction_disordered": 0.14,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.1,
+     "ptm": 0.5,
+     "ranking_score": 0.25,
+     "fraction_disordered": 0.15,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.1,
+     "ptm": 0.5,
+     "ranking_score": 0.25,
+     "fraction_disordered": 0.14,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "CCDC115_EMC8_seed101",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 17.17,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "CCDC115_EMC8_seed101",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 17.52,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "CCDC115_EMC8_seed101",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 18.18,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "CCDC115_EMC8_seed101",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 17.99,
+     "chain_pair_iptm": 0.1
+    },
+    {
+     "job": "CCDC115_EMC8_seed101",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 18.5,
+     "chain_pair_iptm": 0.1
+    }
+   ]
+  },
+  {
+   "job": "CCDC115_EMC9_seed101",
+   "fold_id": "6eb7b8b782d8bd35",
+   "seed": 101,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "CCDC115",
+    "EMC9"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.37,
+     "ptm": 0.56,
+     "ranking_score": 0.48,
+     "fraction_disordered": 0.14,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.35,
+     "ptm": 0.56,
+     "ranking_score": 0.47,
+     "fraction_disordered": 0.15,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.36,
+     "ptm": 0.56,
+     "ranking_score": 0.47,
+     "fraction_disordered": 0.13,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.35,
+     "ptm": 0.56,
+     "ranking_score": 0.46,
+     "fraction_disordered": 0.15,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.08,
+     "ptm": 0.52,
+     "ranking_score": 0.25,
+     "fraction_disordered": 0.15,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "CCDC115_EMC9_seed101",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC9",
+     "pae_min_angstrom": 11.12,
+     "chain_pair_iptm": 0.37
+    },
+    {
+     "job": "CCDC115_EMC9_seed101",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC9",
+     "pae_min_angstrom": 11.69,
+     "chain_pair_iptm": 0.35
+    },
+    {
+     "job": "CCDC115_EMC9_seed101",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC9",
+     "pae_min_angstrom": 11.23,
+     "chain_pair_iptm": 0.36
+    },
+    {
+     "job": "CCDC115_EMC9_seed101",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC9",
+     "pae_min_angstrom": 11.71,
+     "chain_pair_iptm": 0.35
+    },
+    {
+     "job": "CCDC115_EMC9_seed101",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC9",
+     "pae_min_angstrom": 23.31,
+     "chain_pair_iptm": 0.08
+    }
+   ]
+  },
+  {
+   "job": "EMC8_CACNA1C_seed101",
+   "fold_id": "4ed756b917d2b1ce",
+   "seed": 101,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "EMC8",
+    "CACNA1C"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.39,
+     "ptm": 0.59,
+     "ranking_score": 0.58,
+     "fraction_disordered": 0.29,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.39,
+     "ptm": 0.59,
+     "ranking_score": 0.57,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.4,
+     "ptm": 0.58,
+     "ranking_score": 0.5,
+     "fraction_disordered": 0.13,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.39,
+     "ptm": 0.59,
+     "ranking_score": 0.48,
+     "fraction_disordered": 0.11,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.34,
+     "ptm": 0.58,
+     "ranking_score": 0.45,
+     "fraction_disordered": 0.12,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "EMC8_CACNA1C_seed101",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNA1C",
+     "pae_min_angstrom": 12.81,
+     "chain_pair_iptm": 0.39
+    },
+    {
+     "job": "EMC8_CACNA1C_seed101",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNA1C",
+     "pae_min_angstrom": 12.92,
+     "chain_pair_iptm": 0.39
+    },
+    {
+     "job": "EMC8_CACNA1C_seed101",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNA1C",
+     "pae_min_angstrom": 12.85,
+     "chain_pair_iptm": 0.4
+    },
+    {
+     "job": "EMC8_CACNA1C_seed101",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNA1C",
+     "pae_min_angstrom": 13.35,
+     "chain_pair_iptm": 0.39
+    },
+    {
+     "job": "EMC8_CACNA1C_seed101",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNA1C",
+     "pae_min_angstrom": 14.4,
+     "chain_pair_iptm": 0.34
+    }
+   ]
+  },
+  {
+   "job": "EMC8_CACNB3_seed101",
+   "fold_id": "32138634bd73ded6",
+   "seed": 101,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "EMC8",
+    "CACNB3"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.29,
+     "ptm": 0.52,
+     "ranking_score": 0.48,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.28,
+     "ptm": 0.52,
+     "ranking_score": 0.47,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.28,
+     "ptm": 0.51,
+     "ranking_score": 0.46,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.27,
+     "ptm": 0.51,
+     "ranking_score": 0.46,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.26,
+     "ptm": 0.51,
+     "ranking_score": 0.45,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "EMC8_CACNB3_seed101",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 17.63,
+     "chain_pair_iptm": 0.29
+    },
+    {
+     "job": "EMC8_CACNB3_seed101",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 17.9,
+     "chain_pair_iptm": 0.28
+    },
+    {
+     "job": "EMC8_CACNB3_seed101",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 18.36,
+     "chain_pair_iptm": 0.28
+    },
+    {
+     "job": "EMC8_CACNB3_seed101",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 18.36,
+     "chain_pair_iptm": 0.27
+    },
+    {
+     "job": "EMC8_CACNB3_seed101",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC8",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 18.78,
+     "chain_pair_iptm": 0.26
+    }
+   ]
+  },
+  {
+   "job": "EMC9_CACNB3_seed101",
+   "fold_id": "1a66e6176876fbde",
+   "seed": 101,
+   "seed_chosen": "explicit",
+   "chain_ids": [
+    "A",
+    "B"
+   ],
+   "chains": [
+    "EMC9",
+    "CACNB3"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.53,
+     "ptm": 0.48,
+     "ranking_score": 0.66,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.53,
+     "ptm": 0.48,
+     "ranking_score": 0.66,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.52,
+     "ptm": 0.47,
+     "ranking_score": 0.66,
+     "fraction_disordered": 0.3,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.17,
+     "ptm": 0.48,
+     "ranking_score": 0.38,
+     "fraction_disordered": 0.29,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.16,
+     "ptm": 0.48,
+     "ranking_score": 0.37,
+     "fraction_disordered": 0.28,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "EMC9_CACNB3_seed101",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC9",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 6.23,
+     "chain_pair_iptm": 0.53
+    },
+    {
+     "job": "EMC9_CACNB3_seed101",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC9",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 6.33,
+     "chain_pair_iptm": 0.53
+    },
+    {
+     "job": "EMC9_CACNB3_seed101",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC9",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 6.54,
+     "chain_pair_iptm": 0.52
+    },
+    {
+     "job": "EMC9_CACNB3_seed101",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC9",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 17.56,
+     "chain_pair_iptm": 0.17
+    },
+    {
+     "job": "EMC9_CACNB3_seed101",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "EMC9",
+     "protein_b": "CACNB3",
+     "pae_min_angstrom": 19.51,
+     "chain_pair_iptm": 0.16
+    }
+   ]
+  },
+  {
+   "job": "TMEM199_CCDC115_V0a1_V1F",
+   "fold_id": "5d630d2308930430",
+   "seed": 15163499,
+   "seed_chosen": "auto",
+   "chain_ids": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "chains": [
+    "TMEM199",
+    "CCDC115",
+    "ATP6V0A1",
+    "ATP6V1F"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.57,
+     "ptm": 0.64,
+     "ranking_score": 0.65,
+     "fraction_disordered": 0.13,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.57,
+     "ptm": 0.64,
+     "ranking_score": 0.65,
+     "fraction_disordered": 0.13,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.58,
+     "ptm": 0.64,
+     "ranking_score": 0.64,
+     "fraction_disordered": 0.1,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.57,
+     "ptm": 0.64,
+     "ranking_score": 0.63,
+     "fraction_disordered": 0.1,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.56,
+     "ptm": 0.63,
+     "ranking_score": 0.63,
+     "fraction_disordered": 0.1,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 2.96,
+     "chain_pair_iptm": 0.48
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 2.11,
+     "chain_pair_iptm": 0.61
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 3.83,
+     "chain_pair_iptm": 0.47
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 14.23,
+     "chain_pair_iptm": 0.29
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 1.67,
+     "chain_pair_iptm": 0.75
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 0,
+     "chain_a": "C",
+     "chain_b": "D",
+     "protein_a": "ATP6V0A1",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 12.25,
+     "chain_pair_iptm": 0.34
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 3.0,
+     "chain_pair_iptm": 0.47
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 2.18,
+     "chain_pair_iptm": 0.6
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 3.92,
+     "chain_pair_iptm": 0.46
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 14.29,
+     "chain_pair_iptm": 0.29
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 1.73,
+     "chain_pair_iptm": 0.74
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 1,
+     "chain_a": "C",
+     "chain_b": "D",
+     "protein_a": "ATP6V0A1",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 12.42,
+     "chain_pair_iptm": 0.35
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 2.96,
+     "chain_pair_iptm": 0.47
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 2.11,
+     "chain_pair_iptm": 0.61
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 3.79,
+     "chain_pair_iptm": 0.46
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 14.0,
+     "chain_pair_iptm": 0.29
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 1.67,
+     "chain_pair_iptm": 0.75
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 2,
+     "chain_a": "C",
+     "chain_b": "D",
+     "protein_a": "ATP6V0A1",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 11.84,
+     "chain_pair_iptm": 0.35
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 3.0,
+     "chain_pair_iptm": 0.47
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 2.13,
+     "chain_pair_iptm": 0.6
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 3.9,
+     "chain_pair_iptm": 0.46
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 14.02,
+     "chain_pair_iptm": 0.3
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 1.73,
+     "chain_pair_iptm": 0.74
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 3,
+     "chain_a": "C",
+     "chain_b": "D",
+     "protein_a": "ATP6V0A1",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 11.94,
+     "chain_pair_iptm": 0.35
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 3.04,
+     "chain_pair_iptm": 0.47
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 2.21,
+     "chain_pair_iptm": 0.6
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 4.03,
+     "chain_pair_iptm": 0.46
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V0A1",
+     "pae_min_angstrom": 13.88,
+     "chain_pair_iptm": 0.29
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 1.71,
+     "chain_pair_iptm": 0.74
+    },
+    {
+     "job": "TMEM199_CCDC115_V0a1_V1F",
+     "model": 4,
+     "chain_a": "C",
+     "chain_b": "D",
+     "protein_a": "ATP6V0A1",
+     "protein_b": "ATP6V1F",
+     "pae_min_angstrom": 12.49,
+     "chain_pair_iptm": 0.34
+    }
+   ]
+  },
+  {
+   "job": "TMEM199_CCDC115_EMC",
+   "fold_id": "78ae2096b3f77943",
+   "seed": 1759415140,
+   "seed_chosen": "auto",
+   "chain_ids": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K"
+   ],
+   "chains": [
+    "TMEM199",
+    "CCDC115",
+    "EMC1",
+    "EMC2",
+    "EMC3",
+    "EMC4",
+    "EMC5",
+    "EMC6",
+    "EMC7",
+    "EMC8",
+    "EMC10"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.72,
+     "ptm": 0.74,
+     "ranking_score": 0.83,
+     "fraction_disordered": 0.2,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.72,
+     "ptm": 0.73,
+     "ranking_score": 0.82,
+     "fraction_disordered": 0.2,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.72,
+     "ptm": 0.73,
+     "ranking_score": 0.82,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.72,
+     "ptm": 0.73,
+     "ranking_score": 0.82,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.72,
+     "ptm": 0.74,
+     "ranking_score": 0.82,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 5.01,
+     "chain_pair_iptm": 0.41
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 19.32,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 20.23,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 19.77,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 21.11,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 20.36,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 20.32,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.69,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.24,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "K",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.75,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 27.75,
+     "chain_pair_iptm": 0.13
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 29.4,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "E",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 28.9,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "F",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 29.7,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "G",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 29.19,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "H",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 29.21,
+     "chain_pair_iptm": 0.04
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "I",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 29.2,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "J",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 30.17,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 0,
+     "chain_a": "B",
+     "chain_b": "K",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 29.83,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 5.27,
+     "chain_pair_iptm": 0.4
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 18.94,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.29,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 18.84,
+     "chain_pair_iptm": 0.12
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 20.7,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.9,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 19.62,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.43,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 20.77,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "K",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.36,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 28.32,
+     "chain_pair_iptm": 0.13
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 29.88,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "E",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 29.19,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "F",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 29.98,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "G",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 29.21,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "H",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 29.39,
+     "chain_pair_iptm": 0.04
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "I",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 29.83,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "J",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 30.3,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 1,
+     "chain_a": "B",
+     "chain_b": "K",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 30.23,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 4.97,
+     "chain_pair_iptm": 0.4
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 19.96,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 20.52,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 20.23,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 21.75,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 20.68,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 20.76,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.94,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.6,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "K",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 23.14,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 27.83,
+     "chain_pair_iptm": 0.13
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 29.14,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "E",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 28.68,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "F",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 29.7,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "G",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 29.15,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "H",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 29.21,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "I",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 29.38,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "J",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 29.96,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 2,
+     "chain_a": "B",
+     "chain_b": "K",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 29.79,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 5.49,
+     "chain_pair_iptm": 0.39
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 18.27,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 18.88,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 18.28,
+     "chain_pair_iptm": 0.12
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 20.29,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.28,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 19.24,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 20.9,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 20.36,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "K",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.22,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 28.22,
+     "chain_pair_iptm": 0.13
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 29.67,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "E",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 28.95,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "F",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 29.72,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "G",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 29.09,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "H",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 29.04,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "I",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 29.63,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "J",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 30.08,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 3,
+     "chain_a": "B",
+     "chain_b": "K",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 30.13,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "CCDC115",
+     "pae_min_angstrom": 4.96,
+     "chain_pair_iptm": 0.4
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 19.31,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.91,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 19.49,
+     "chain_pair_iptm": 0.12
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 21.22,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 20.2,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 20.21,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.58,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.02,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "K",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.96,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "C",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 27.57,
+     "chain_pair_iptm": 0.13
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "D",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 29.05,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "E",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 28.65,
+     "chain_pair_iptm": 0.07
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "F",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 29.56,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "G",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 28.89,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "H",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 29.09,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "I",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 29.31,
+     "chain_pair_iptm": 0.06
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "J",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 29.82,
+     "chain_pair_iptm": 0.05
+    },
+    {
+     "job": "TMEM199_CCDC115_EMC",
+     "model": 4,
+     "chain_a": "B",
+     "chain_b": "K",
+     "protein_a": "CCDC115",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 29.65,
+     "chain_pair_iptm": 0.06
+    }
+   ]
+  },
+  {
+   "job": "TMEM199_EMC",
+   "fold_id": "20e38e3232f5255",
+   "seed": 178118918,
+   "seed_chosen": "auto",
+   "chain_ids": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "chains": [
+    "TMEM199",
+    "EMC1",
+    "EMC2",
+    "EMC3",
+    "EMC4",
+    "EMC5",
+    "EMC6",
+    "EMC7",
+    "EMC8",
+    "EMC10"
+   ],
+   "models": [
+    {
+     "model": 0,
+     "iptm": 0.75,
+     "ptm": 0.76,
+     "ranking_score": 0.85,
+     "fraction_disordered": 0.2,
+     "has_clash": 0
+    },
+    {
+     "model": 1,
+     "iptm": 0.75,
+     "ptm": 0.76,
+     "ranking_score": 0.85,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    },
+    {
+     "model": 2,
+     "iptm": 0.75,
+     "ptm": 0.76,
+     "ranking_score": 0.84,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    },
+    {
+     "model": 3,
+     "iptm": 0.74,
+     "ptm": 0.76,
+     "ranking_score": 0.84,
+     "fraction_disordered": 0.19,
+     "has_clash": 0
+    },
+    {
+     "model": 4,
+     "iptm": 0.74,
+     "ptm": 0.76,
+     "ranking_score": 0.84,
+     "fraction_disordered": 0.18,
+     "has_clash": 0
+    }
+   ],
+   "pairs": [
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 17.83,
+     "chain_pair_iptm": 0.18
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.97,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 18.48,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 20.42,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.44,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 19.12,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.26,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.01,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 0,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.32,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 17.26,
+     "chain_pair_iptm": 0.19
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.29,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 18.07,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 20.2,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.13,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 18.81,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.31,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 20.65,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 1,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.19,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 18.9,
+     "chain_pair_iptm": 0.18
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.49,
+     "chain_pair_iptm": 0.1
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 18.95,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 21.26,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.47,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 19.53,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.31,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.05,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 2,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 22.98,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 19.31,
+     "chain_pair_iptm": 0.18
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.65,
+     "chain_pair_iptm": 0.1
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 19.38,
+     "chain_pair_iptm": 0.11
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 21.65,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.65,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 19.72,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.43,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.14,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 3,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 23.04,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "B",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC1",
+     "pae_min_angstrom": 19.38,
+     "chain_pair_iptm": 0.18
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "C",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC2",
+     "pae_min_angstrom": 19.93,
+     "chain_pair_iptm": 0.1
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "D",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC3",
+     "pae_min_angstrom": 19.42,
+     "chain_pair_iptm": 0.1
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "E",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC4",
+     "pae_min_angstrom": 21.76,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "F",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC5",
+     "pae_min_angstrom": 19.8,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "G",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC6",
+     "pae_min_angstrom": 19.84,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "H",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC7",
+     "pae_min_angstrom": 21.54,
+     "chain_pair_iptm": 0.09
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "I",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC8",
+     "pae_min_angstrom": 21.36,
+     "chain_pair_iptm": 0.08
+    },
+    {
+     "job": "TMEM199_EMC",
+     "model": 4,
+     "chain_a": "A",
+     "chain_b": "J",
+     "protein_a": "TMEM199",
+     "protein_b": "EMC10",
+     "pae_min_angstrom": 23.24,
+     "chain_pair_iptm": 0.08
+    }
+   ]
+  }
+ ]
+}

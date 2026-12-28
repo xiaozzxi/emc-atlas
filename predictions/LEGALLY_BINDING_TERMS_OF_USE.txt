@@ -1,0 +1,12 @@
+This information is subject to AlphaFold Server Output Terms of Use found at
+alphafoldserver.com/output-terms.
+
+The files in this folder are derived from output of Google DeepMind's AlphaFold
+Server (AlphaFold 3). They are not the server's files verbatim: af_job_metrics.csv
+and af_job_summary.json carry values extracted from the summary_confidences.json
+returned for each model, and af_contact_consensus.json reports residue contacts
+computed locally from the returned model coordinates at a 4.5 A heavy-atom cutoff.
+No values have been altered.
+
+Use is non-commercial only, and these must not be used in any automated system that
+predicts the binding or interaction of proteins with ligands or peptides.
