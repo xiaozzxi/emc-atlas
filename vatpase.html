@@ -198,17 +198,39 @@ EMC.header('vatpase.html');
     return;
   }
 
-  // right drag moves the model, left drag rotates, wheel zooms. If this build of
-  // 3Dmol rejects the binding it throws at creation, so fall back to the defaults.
-  let viewer;
-  try {
-    viewer = $3Dmol.createViewer(host, { backgroundColor: 'white',
-      hoverDuration: 120,
-      mouseControls: { drag: [{ button: 'secondary', action: 'translate' }], wheel: 'zoom' } });
-  } catch (e) {
-    viewer = $3Dmol.createViewer(host, { backgroundColor: 'white', hoverDuration: 120 });
-  }
+  const viewer = $3Dmol.createViewer(host, { backgroundColor: 'white', hoverDuration: 120 });
+
+  // Right drag pans. A mouseControls spec does not work here: this build accepts
+  // one, stores it on viewer.config and never reads it, so nothing is bound and
+  // the right button keeps 3Dmol's default zoom. The binding is therefore made by
+  // hand, catching the right button in the capture phase so the event never
+  // reaches 3Dmol's own handler, and moving the scene with translateScene
+  // (viewer.translate exists but is a no-op on this build). Anything that is not
+  // the right button returns immediately, so left drag still rotates and the
+  // wheel still zooms.
   host.addEventListener('contextmenu', e => e.preventDefault());
+  if (typeof viewer.translateScene === 'function') {
+    let panning = false, lastX = 0, lastY = 0;
+    host.addEventListener('mousedown', e => {
+      if (e.button !== 2) return;
+      panning = true; lastX = e.clientX; lastY = e.clientY;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+    window.addEventListener('mousemove', e => {
+      if (!panning) return;
+      // if the button was released off-window, stop rather than pan forever
+      if (!(e.buttons & 2)) { panning = false; return; }
+      viewer.translateScene(e.clientX - lastX, e.clientY - lastY);
+      lastX = e.clientX; lastY = e.clientY;
+      viewer.render();
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+    window.addEventListener('mouseup', e => {
+      if (!panning) return;
+      panning = false;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+  }
   const cache = {};
   let current = null, hoverLabel = null, subunitLabels = [], chainName = {};
   const LAB = { backgroundColor: '#1b1f24', backgroundOpacity: 0.85, fontColor: 'white',
