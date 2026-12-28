@@ -46,7 +46,7 @@ const EMC = (() => {
   }
 
   function header(active) {
-    const items = [['index.html', 'Datasets'], ['ranking.html', 'Ranking'], ['protein.html', 'Proteins'], ['vatpase.html', 'V-ATPase'], ['access.html', 'Data access'], ['methods.html', 'Methods']];
+    const items = [['index.html', 'Datasets'], ['ranking.html', 'Ranking'], ['protein.html', 'Proteins'], ['vatpase.html', 'V-ATPase'], ['predictions.html', 'Predictions'], ['access.html', 'Data access'], ['methods.html', 'Methods']];
     const nav = items.map(([h, l]) => `<a href="${h}" class="${active === h ? 'on' : ''}">${l}</a>`).join('');
     document.body.insertAdjacentHTML('afterbegin', `<header class="site"><div class="wrap">
       <a class="brand" href="index.html"><b>EMC perturbation proteomics</b><span>Published EMC knockout and knockdown proteomes, re-analysed on common terms</span></a>

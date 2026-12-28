@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMC perturbation proteomics: structure predictions</title>
+<meta name="description" content="A record of the AlphaFold Server jobs run on the V-ATPase assembly factors and on the EMC, with the sequences used, the seeds, the interface values returned, and what each job does and does not establish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+<style>
+.t td.num,.t th.num{text-align:right;font-variant-numeric:tabular-nums}
+.t td.seq{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.verdict{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600;
+  border:1px solid rgba(0,0,0,.14)}
+.v-yes{background:#e7f1e9;color:#1d5b31}
+.v-no{background:#f3e9e4;color:#7a3a1c}
+.v-weak{background:#f1f0ec;color:#5a564e}
+</style>
+</head>
+<body>
+<main><div class="wrap">
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h1>Structure predictions</h1>
+    <p class="lead">The proteomics on this site shows which V-ATPase subunits and assembly factors fall when the EMC is lost, but it cannot say which proteins touch each other. Structure prediction can address that second question directly, so thirteen AlphaFold Server jobs were run on 28 December 2026 covering the TMEM199–CCDC115 pair, the EMC, and the calcium channel interface the EMC is known to make. This page records every job, the sequences and seeds behind it, and the values returned, so that the same job is not run twice and so that any claim made from these predictions can be traced to the run it came from.</p>
+    <p class="small">All jobs were run on <a href="https://alphafoldserver.com/">AlphaFold Server</a> (AlphaFold 3). Interfaces are reported as the minimum predicted aligned error between the two chains, in ångströms, which is comparable across jobs of different size, and as the chain-pair ipTM, which is normalised over the whole complex and therefore is not. Five models are returned per seed; ranges span those five models.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Jobs run</h2><span class="small">28 December 2026</span></div>
+    <div class="tbox"><table class="t" style="min-width:1040px">
+      <thead><tr>
+        <th>Job</th><th>Chains</th><th>Seed</th><th>Pair reported</th>
+        <th class="num">Min PAE (Å)</th><th class="num">Chain-pair ipTM</th><th>Reading</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>TMEM199 + CCDC115</b></td><td>2</td><td>91788246</td><td>TMEM199–CCDC115</td><td class="num">10.21–12.96</td><td class="num">0.18–0.25</td><td><span class="verdict v-weak">no confident interface</span></td></tr>
+        <tr><td>TMEM199 + CCDC115, seed replicate</td><td>2</td><td>101</td><td>TMEM199–CCDC115</td><td class="num">8.39–11.37</td><td class="num">0.21–0.26</td><td><span class="verdict v-weak">no confident interface</span></td></tr>
+        <tr><td>TMEM199 + CCDC115, seed replicate</td><td>2</td><td>202</td><td>TMEM199–CCDC115</td><td class="num">8.61–9.21</td><td class="num">0.19–0.21</td><td><span class="verdict v-weak">no confident interface</span></td></tr>
+        <tr><td>TMEM199 + CCDC115, seed replicate</td><td>2</td><td>303</td><td>TMEM199–CCDC115</td><td class="num">7.80–11.97</td><td class="num">0.18–0.22</td><td><span class="verdict v-weak">no confident interface</span></td></tr>
+        <tr><td><b>TMEM199 + CCDC115 + EMC1–10</b></td><td>11</td><td>auto</td><td>TMEM199–CCDC115</td><td class="num">4.96–5.49</td><td class="num">0.39–0.41</td><td><span class="verdict v-weak">improved, but see below</span></td></tr>
+        <tr><td>&nbsp;&nbsp;same job, each protein against the EMC</td><td>11</td><td>auto</td><td>TMEM199–EMC<br>CCDC115–EMC</td><td class="num">19.2–22.7<br>27.9–30.1</td><td class="num">0.09–0.19<br>0.05–0.13</td><td><span class="verdict v-no">no contact</span></td></tr>
+        <tr><td><b>TMEM199 + EMC1–10</b> (no CCDC115)</td><td>10</td><td>178118918</td><td>TMEM199–EMC</td><td class="num">18.5–22.8</td><td class="num">0.08–0.18</td><td><span class="verdict v-no">no contact</span></td></tr>
+        <tr><td><b>Vma12p + Vma22p</b> (<i>S. cerevisiae</i>)</td><td>2</td><td>2094112137</td><td>Vma12p–Vma22p</td><td class="num">1.58–2.32</td><td class="num">0.51–0.54</td><td><span class="verdict v-yes">confident interface</span></td></tr>
+        <tr><td><b>TMEM199 + CCDC115 + ATP6V0A1 + ATP6V1F</b></td><td>4</td><td>15163499</td><td>TMEM199–CCDC115</td><td class="num">2.96–3.04</td><td class="num">0.47–0.48</td><td><span class="verdict v-yes">confident interface</span></td></tr>
+        <tr><td>&nbsp;&nbsp;same job, factors against the channel</td><td>4</td><td>15163499</td><td>TMEM199–ATP6V0A1<br>CCDC115–ATP6V1F</td><td class="num">2.15<br>1.70</td><td class="num">0.60<br>0.74</td><td><span class="verdict v-yes">matches the yeast structure</span></td></tr>
+        <tr><td><b>CCDC115 + EMC8</b></td><td>2</td><td>101</td><td>CCDC115–EMC8</td><td class="num">17.17–18.50</td><td class="num">0.10–0.11</td><td><span class="verdict v-no">no interface</span></td></tr>
+        <tr><td><b>CCDC115 + EMC9</b></td><td>2</td><td>101</td><td>CCDC115–EMC9</td><td class="num">11.12–23.31</td><td class="num">0.08–0.37</td><td><span class="verdict v-weak">weak, four of five models</span></td></tr>
+        <tr><td><b>EMC8 + CACNA1C</b></td><td>2</td><td>101</td><td>EMC8–CACNA1C</td><td class="num">12.81–14.40</td><td class="num">0.34–0.40</td><td><span class="verdict v-no">wrong site</span></td></tr>
+        <tr><td><b>EMC8 + CACNB3</b></td><td>2</td><td>101</td><td>EMC8–CaVβ3</td><td class="num">17.63–18.78</td><td class="num">0.26–0.29</td><td><span class="verdict v-no">benchmark failed</span></td></tr>
+        <tr><td><b>EMC9 + CACNB3</b></td><td>2</td><td>101</td><td>EMC9–CaVβ3</td><td class="num">6.23–19.51</td><td class="num">0.16–0.53</td><td><span class="verdict v-no">confidently wrong</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="card-foot">Minimum PAE is taken as the smaller of the two off-diagonal entries of <code>chain_pair_pae_min</code>. Where a job contains more than two chains, the value given is for the pair named. Jobs marked <b>auto</b> had their seed chosen by the server; the value is recorded in each job's output. Ranges span the five models of one seed, except in the two rows giving a protein against the EMC, where the range runs over the nine or ten EMC subunits, each value itself a mean over the five models. The four TMEM199 + CCDC115 runs differ only in seed, so the spread across them is the seed-to-seed variation of that job and nothing else.</div>
+  </section>
+
+  <section class="card pad" style="display:flex;flex-direction:column;gap:10px">
+    <h2>What the V-ATPase jobs show</h2>
+    <p>The human TMEM199–CCDC115 pair is predicted poorly on its own. Four seeds give twenty models spanning 7.80 to 12.96 Å, and the chain-pair ipTM never exceeds 0.26, so the weak result is a property of the job rather than of one unlucky seed. By contrast, the orthologous yeast pair Vma12p and Vma22p, run with nothing else present, gives 1.58 to 2.32 Å. Hence the predictor can build this dimer, and the failure is specific to the human sequences.</p>
+    <p>Adding ATP6V0A1 and ATP6V1F recovers the human interface, to 2.96 to 3.04 Å. In the same job TMEM199 contacts ATP6V0A1 at 2.15 Å and CCDC115 contacts ATP6V1F at 1.70 Å, while CCDC115 does not approach ATP6V0A1 at 14.08 Å and the two channel subunits do not touch each other at 12.19 Å. The two assembly factors therefore bridge between the a subunit and subunit F, which is the arrangement described for the yeast complex by Wang, Bueler and Rubinstein (<a href="https://doi.org/10.1073/pnas.2217181120">10.1073/pnas.2217181120</a>), recovered here from human sequences without a template. Thus the human pair is predictable, but only in the presence of the subunits it assembles onto.</p>
+    <p>One alternative explanation should be set aside. The eleven-chain job containing the whole EMC also improved the pair, from 11.6 to 5.1 Å, which could be read as the EMC promoting the interaction. It is not that: in that job TMEM199 comes no closer than 19.2 Å to any EMC subunit and CCDC115 no closer than 27.9 Å, and removing CCDC115 altogether leaves TMEM199 at 18.5 to 22.8 Å from the EMC. The EMC is modelled as a confident assembly sitting apart from both proteins, so whatever improved the dimer in that job, it was not contact with the EMC.</p>
+  </section>
+
+  <section class="card pad" style="display:flex;flex-direction:column;gap:10px" id="benchmark">
+    <h2>The EMC jobs, and the benchmark that fails</h2>
+    <p>Predicting that two proteins do not interact is only informative if the method can recover interactions that are known to occur. The EMC provides such a case, because the cryo-EM structure of the EMC bound to a CaV1.2 assembly intermediate resolves a cytosolic interface between EMC8 and CaVβ3 (Chen and colleagues, <a href="https://doi.org/10.1038/s41586-023-06175-5">10.1038/s41586-023-06175-5</a>; PDB <a href="https://www.rcsb.org/structure/8EOI">8EOI</a>). Computing that interface directly from the deposited coordinates at a 4.5 Å cutoff gives fourteen EMC8 residues, Thr8, Gln9, Val55, Asp56, Trp81, His85, Tyr87, Glu162, Glu166, Pro200, Asn203, Lys204, Leu207 and His208, against eleven CaVβ3 residues, Asp220, Ser222, Gly233, Lys234, Thr236, Ile237, Ile238, Arg240, Ser241, Ser242 and Gln279. Lys204, Leu207 and His208 are the three residues mutated by Stanton and colleagues (<a href="https://doi.org/10.1038/s41594-026-01916-2">10.1038/s41594-026-01916-2</a>).</p>
+    <p>The prediction does not reproduce it. EMC8 with CACNB3 returns 17.63 to 18.78 Å with chain-pair ipTM 0.26 to 0.29, and in the top model it places the correct patch of CaVβ3, nine of the eleven experimental residues, against a face of EMC8 that shares none of the fourteen. EMC9 with CACNB3 scores considerably better in three of five models, 6.23 to 6.54 Å with ipTM 0.52, yet recovers one of the eleven CaVβ3 residues and contacts a different surface entirely. The pairing that the experiments exclude is thus the one the predictor prefers, and it prefers it confidently. PDB 8EOI was deposited after the AlphaFold 3 training cutoff, so this is a blind prediction rather than recall.</p>
+    <p>That result sets the weight the EMC negatives on this page can carry. CCDC115 gives no interface with EMC8, 17.17 to 18.50 Å, and a weak one with EMC9, 11.12 to 11.71 Å in four of five models; the same inversion appears here as in the CaVβ3 benchmark, where it is demonstrably an artefact. Hence these negatives are consistent with CCDC115 not binding EMC8, but they do not establish it, and the apparent preference for EMC9 should not be read as biology. Separately, EMC8 with full-length CACNA1C places EMC8 on the proximal C-terminus, residues 1585 to 1725, with no contact anywhere in the α-interaction domain at residues 428 to 445, the site at which a CaVβ subunit binds in the structure of Van Petegem, Clark, Chatelain and Minor (<a href="https://doi.org/10.1038/nature02588">10.1038/nature02588</a>; PDB <a href="https://www.rcsb.org/structure/1T0J">1T0J</a>). A respectable interface score can therefore be returned for the wrong surface, which is why every prediction on this page was checked by residue overlap rather than by score alone.</p>
+  </section>
+
+  <section class="card pad" style="display:flex;flex-direction:column;gap:10px" id="sequences">
+    <h2>Sequences and settings</h2>
+    <p>Every chain was the full-length UniProt canonical sequence with any cleavable signal peptide removed, since a signal peptide is not present in the assembled protein. Signal peptides were taken from the Wu Lab membrane protein topology dataset and agree with UniProt for all three proteins that carry one: EMC1 residues 1 to 22, EMC7 1 to 23 and EMC10 1 to 25. No other chain used here carries one.</p>
+    <div class="tbox"><table class="t" style="min-width:720px">
+      <thead><tr><th>Protein</th><th>UniProt</th><th class="num">Full length</th><th class="num">Used</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>TMEM199</td><td class="seq">Q8N511</td><td class="num">208</td><td class="num">208</td><td>no signal peptide</td></tr>
+        <tr><td>CCDC115</td><td class="seq">Q96NT0</td><td class="num">180</td><td class="num">180</td><td>no signal peptide</td></tr>
+        <tr><td>EMC1</td><td class="seq">Q8N766</td><td class="num">993</td><td class="num">971</td><td>signal peptide 1–22 removed</td></tr>
+        <tr><td>EMC2</td><td class="seq">Q15006</td><td class="num">297</td><td class="num">297</td><td></td></tr>
+        <tr><td>EMC3</td><td class="seq">Q9P0I2</td><td class="num">261</td><td class="num">261</td><td></td></tr>
+        <tr><td>EMC4</td><td class="seq">Q5J8M3</td><td class="num">183</td><td class="num">183</td><td></td></tr>
+        <tr><td>EMC5 / MMGT1</td><td class="seq">Q8N4V1</td><td class="num">131</td><td class="num">131</td><td></td></tr>
+        <tr><td>EMC6</td><td class="seq">Q9BV81</td><td class="num">110</td><td class="num">110</td><td></td></tr>
+        <tr><td>EMC7</td><td class="seq">Q9NPA0</td><td class="num">242</td><td class="num">219</td><td>signal peptide 1–23 removed</td></tr>
+        <tr><td>EMC8</td><td class="seq">O43402</td><td class="num">210</td><td class="num">210</td><td></td></tr>
+        <tr><td>EMC9</td><td class="seq">Q9Y3B6</td><td class="num">208</td><td class="num">208</td><td>run in place of EMC8, never alongside it</td></tr>
+        <tr><td>EMC10</td><td class="seq">Q5UCC4</td><td class="num">262</td><td class="num">237</td><td>signal peptide 1–25 removed</td></tr>
+        <tr><td>ATP6V0A1</td><td class="seq">Q93050</td><td class="num">837</td><td class="num">837</td><td></td></tr>
+        <tr><td>ATP6V1F</td><td class="seq">Q16864</td><td class="num">119</td><td class="num">119</td><td></td></tr>
+        <tr><td>CACNA1C</td><td class="seq">Q13936</td><td class="num">2221</td><td class="num">2221</td><td></td></tr>
+        <tr><td>CACNB3</td><td class="seq">P54284</td><td class="num">484</td><td class="num">484</td><td></td></tr>
+        <tr><td>Vma12p</td><td class="seq">P32341</td><td class="num">215</td><td class="num">215</td><td><i>S. cerevisiae</i></td></tr>
+        <tr><td>Vma22p</td><td class="seq">P38784</td><td class="num">181</td><td class="num">181</td><td><i>S. cerevisiae</i></td></tr>
+      </tbody>
+    </table></div>
+    <div class="card-foot">EMC8 and EMC9 are mutually exclusive paralogues, so the ten-subunit EMC jobs contain EMC8 and omit EMC9. Each sequence was checksummed between the source and the submitted form, and the same checksum was required across jobs sharing a protein, so that the comparisons above rest on identical input. Seeds were set explicitly where a replicate or a matched comparison was intended; AlphaFold Server allows this by turning off automatic seed selection in the preview step.</div>
+  </section>
+
+  <section class="card pad" style="display:flex;flex-direction:column;gap:10px">
+    <h2>What is still open</h2>
+    <p>These jobs bear on contact, not on pathway. A prediction returns the same dimer whether or not a chaperone is required to reach it in a cell, so nothing here separates the EMC building the TMEM199–CCDC115 pair from the pair forming independently and the EMC acting at another step. Steady-state proteomics cannot separate those either, which is the limitation set out under <a href="methods.html">Methods</a>. Deciding between them requires a kinetic experiment, and the insertion step is where that is now being taken up.</p>
+  </section>
+
+</div></main>
+<script src="assets/common.js"></script>
+<script>EMC.header('predictions.html');</script>
+</body>
+</html>
