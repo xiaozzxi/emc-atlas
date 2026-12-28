@@ -141,20 +141,25 @@ EMC.header('vatpase.html');
     const chip = cls ? `<span class="mchip ${cls.css}">${EMC.esc(TOPO.label(t))}</span>` :
       '<span class="mchip sol">Soluble</span>';
     const [bg, fg] = EMC.shade(r.score);
-    // Position in the atlas consensus ranking. Nine proteins sit at the score
-    // floor on a single dataset, so the tooltip also gives the rank among
-    // proteins seen in two or more datasets.
-    const rankTip = r.rank == null ? 'not ranked' :
-      `${r.rank} of ${r.n_ranked.toLocaleString()} proteins scored` +
-      (r.rank_multi == null ? '; measured in only one dataset'
-        : `; ${r.rank_multi} of the ${r.n_ranked_multi.toLocaleString()} seen in two or more`);
+    // Rank as the Ranking tab lists it, so the number can be looked up there.
+    // That page shows one direction at a time and hides anything measured in
+    // fewer than rank_min_n datasets, so some components have no rank on it.
+    const dir = r.rank_dir === 'up' ? 'Increased on EMC loss' : 'Decreased on EMC loss';
+    const rankTip = r.rank == null
+      ? `measured in ${r.n_datasets} dataset${r.n_datasets === 1 ? '' : 's'}, below the `
+        + `${r.rank_min_n}-dataset cutoff the Ranking tab opens with`
+      : `${dir}, all species, at least ${r.rank_min_n} datasets: `
+        + `${r.rank} of ${r.n_ranked.toLocaleString()}`;
+    const rankCell = r.rank == null
+      ? `<span class="tiny">${r.n_datasets} dataset${r.n_datasets === 1 ? '' : 's'}</span>`
+      : r.rank.toLocaleString() + (r.rank_dir === 'up' ? '<span class="tiny"> up</span>' : '');
     return `<tr>
       <td><a href="protein.html?p=${encodeURIComponent(r.key)}" style="font-weight:600">${EMC.esc(r.gene)}</a>
           <div class="tiny">${EMC.esc(r.short)}</div></td>
       <td class="small">${EMC.esc(r.where)}</td>
       <td>${topo}</td>
       <td>${chip}</td>
-      <td class="num" title="${EMC.esc(rankTip)}">${r.rank == null ? '\u2013' : r.rank.toLocaleString()}</td>
+      <td class="num" title="${EMC.esc(rankTip)}">${rankCell}</td>
       <td class="num"><span class="sq" style="background:${bg};color:${fg};width:auto;padding:0 8px" title="Atlas consensus score, not a fold change">${EMC.fc(r.score)}</span></td>
       <td class="num" title="${r.n_lost} condition${r.n_lost === 1 ? '' : 's'} in which the EMC complex is called lost">${EMC.fc(r.lost)}</td>
       <td class="num" title="${r.n_altered} condition${r.n_altered === 1 ? '' : 's'} in which the complex is called altered or intact">${EMC.fc(r.altered)}</td>

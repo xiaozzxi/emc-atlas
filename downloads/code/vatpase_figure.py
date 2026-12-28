@@ -172,10 +172,11 @@ def main():
             # complex call, written by EMC_VATPase_strip_data_build.py
             "lost": d.get("lost"), "n_lost": d.get("n_lost"),
             "altered": d.get("altered"), "n_altered": d.get("n_altered"),
-            # position in the atlas consensus ranking, plus the same rank
-            # restricted to proteins seen in two or more datasets
+            # rank as the Ranking tab lists it, with the direction and the
+            # dataset count needed to read it
             "rank": d.get("rank"), "n_ranked": d.get("n_ranked"),
-            "rank_multi": d.get("rank_multi"), "n_ranked_multi": d.get("n_ranked_multi"),
+            "rank_dir": d.get("rank_dir"), "n_datasets": d.get("n_datasets"),
+            "rank_min_n": d.get("rank_min_n"),
             "v": d["v"], "n": len(seen),
         })
     out = {"datasets": DATASETS, "source": src.name, "rows": rows}
