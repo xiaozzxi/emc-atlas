@@ -157,7 +157,7 @@ def main():
         if d is None:
             sys.exit(f"{gene} is missing from {data.name}")
         seen = [x for x in d["v"] if x is not None]
-        if "lost" not in d:
+        if "rank" not in d or "lost" not in d:
             sys.exit("strip data has no complex-call badges; "
                      "run EMC_VATPase_strip_data_build.py first")
         rows.append({
@@ -172,6 +172,10 @@ def main():
             # complex call, written by EMC_VATPase_strip_data_build.py
             "lost": d.get("lost"), "n_lost": d.get("n_lost"),
             "altered": d.get("altered"), "n_altered": d.get("n_altered"),
+            # position in the atlas consensus ranking, plus the same rank
+            # restricted to proteins seen in two or more datasets
+            "rank": d.get("rank"), "n_ranked": d.get("n_ranked"),
+            "rank_multi": d.get("rank_multi"), "n_ranked_multi": d.get("n_ranked_multi"),
             "v": d["v"], "n": len(seen),
         })
     out = {"datasets": DATASETS, "source": src.name, "rows": rows}

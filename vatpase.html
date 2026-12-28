@@ -85,7 +85,7 @@
     <div class="card-head"><h2>Components</h2>
       <span class="small">Hover a log2 cell for the number of conditions behind it</span></div>
     <div class="tbox"><table class="t" style="min-width:980px">
-      <thead><tr><th>Component</th><th>Where</th><th>Topology</th><th>EMC insertion class</th><th class="num">Score</th><th class="num">log2, EMC lost</th><th class="num">log2, EMC altered</th><th>Role</th></tr></thead>
+      <thead><tr><th>Component</th><th>Where</th><th>Topology</th><th>EMC insertion class</th><th class="num">Rank</th><th class="num">Score</th><th class="num">log2, EMC lost</th><th class="num">log2, EMC altered</th><th>Role</th></tr></thead>
       <tbody id="rows"><tr><td colspan="8" class="loading">Loading…</td></tr></tbody>
     </table></div>
     <div class="card-foot">
@@ -141,12 +141,20 @@ EMC.header('vatpase.html');
     const chip = cls ? `<span class="mchip ${cls.css}">${EMC.esc(TOPO.label(t))}</span>` :
       '<span class="mchip sol">Soluble</span>';
     const [bg, fg] = EMC.shade(r.score);
+    // Position in the atlas consensus ranking. Nine proteins sit at the score
+    // floor on a single dataset, so the tooltip also gives the rank among
+    // proteins seen in two or more datasets.
+    const rankTip = r.rank == null ? 'not ranked' :
+      `${r.rank} of ${r.n_ranked.toLocaleString()} proteins scored` +
+      (r.rank_multi == null ? '; measured in only one dataset'
+        : `; ${r.rank_multi} of the ${r.n_ranked_multi.toLocaleString()} seen in two or more`);
     return `<tr>
       <td><a href="protein.html?p=${encodeURIComponent(r.key)}" style="font-weight:600">${EMC.esc(r.gene)}</a>
           <div class="tiny">${EMC.esc(r.short)}</div></td>
       <td class="small">${EMC.esc(r.where)}</td>
       <td>${topo}</td>
       <td>${chip}</td>
+      <td class="num" title="${EMC.esc(rankTip)}">${r.rank == null ? '\u2013' : r.rank.toLocaleString()}</td>
       <td class="num"><span class="sq" style="background:${bg};color:${fg};width:auto;padding:0 8px" title="Atlas consensus score, not a fold change">${EMC.fc(r.score)}</span></td>
       <td class="num" title="${r.n_lost} condition${r.n_lost === 1 ? '' : 's'} in which the EMC complex is called lost">${EMC.fc(r.lost)}</td>
       <td class="num" title="${r.n_altered} condition${r.n_altered === 1 ? '' : 's'} in which the complex is called altered or intact">${EMC.fc(r.altered)}</td>
@@ -154,7 +162,7 @@ EMC.header('vatpase.html');
   }).join('');
 })().catch(e => {
   document.getElementById('rows').innerHTML =
-    `<tr><td colspan="8" class="loading">Could not load the table (${EMC.esc(e.message)}).</td></tr>`;
+    `<tr><td colspan="9" class="loading">Could not load the table (${EMC.esc(e.message)}).</td></tr>`;
 });
 // ---- assembly series viewer -------------------------------------------------
 // Chain ids are the deposited auth ids and differ between entries, so each state
