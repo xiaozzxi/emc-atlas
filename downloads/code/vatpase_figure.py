@@ -55,6 +55,9 @@ LABELS = {
     "d (ATP6V0D1)": ["ATP6V0D1"],
     "a (ATP6V0A1)": ["ATP6V0A1"],
     "ATP6AP1, ATP6AP2": ["ATP6AP1"],
+    # group labels introduced by the insertion-test panel
+    "ATP6V0A1 (a1)": ["ATP6V0A1"],
+    "TCIRG1 (a3)": ["TCIRG1"],
 }
 
 # what each component does, and where it acts. Order is V0 first, then the ER factors.
@@ -183,6 +186,27 @@ def main():
     (root / "data" / "vatpase.json").write_text(
         json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"data/vatpase.json written: {len(rows)} components")
+
+    # The insertion tests are bench results, not anything derived from the
+    # proteomics, so they are carried across unchanged. Checking the keys here
+    # means the page and panel C of the figure cannot disagree about a result.
+    ins = json.loads((figdir / "EMC_VATPase_insertion_data.json").read_text(encoding="utf-8"))
+    states = set(ins["_results"])
+    n = 0
+    for p in ins["proteins"]:
+        if p["key"] != KEY.get(p["gene"]):
+            sys.exit(f"{p['gene']}: accession does not match the atlas key")
+        for m in p["modules"]:
+            if m["result"] not in states:
+                sys.exit(f"{p['gene']} {m['id']}: unknown result '{m['result']}'")
+            n += 1
+    for u in ins["untested"]:
+        if u["key"] != KEY.get(u["gene"]):
+            sys.exit(f"{u['gene']}: accession does not match the atlas key")
+    (root / "data" / "insertion.json").write_text(
+        json.dumps(ins, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"data/insertion.json written: {n} modules tested, "
+          f"{len(ins['untested'])} proteins not yet tested")
 
 
 if __name__ == "__main__":

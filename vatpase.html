@@ -30,6 +30,17 @@
 .stkey i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;
   border:1px solid rgba(0,0,0,.18)}
 .sterr{padding:28px 20px;color:var(--muted);font-size:14px}
+/* insertion results: the same four states as panel C of the figure, each with a
+   shape as well as a colour so they survive grey scale and colour blindness */
+.rchip{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.rdot{width:14px;height:14px;border-radius:3px;flex:0 0 auto;display:inline-flex;
+  align-items:center;justify-content:center;font-weight:700;line-height:1}
+.r-indep{background:#5E7D52;border:1px solid #5E7D52}
+.r-dep{background:#534AB7;border:1px solid #534AB7;color:#fff;font-size:10px}
+.r-none{background:#fff;border:1.5px solid #C0553D;color:#C0553D;font-size:12px}
+.r-untested{background:#fff;border:1px dashed #B6B2A9}
+.gcell{font-weight:600;vertical-align:top;padding-top:12px}
+.ins-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -37,7 +48,7 @@
 
   <section style="display:flex;flex-direction:column;gap:10px">
     <h1>The V-ATPase</h1>
-    <p class="lead">Of the thirteen genes that build the membrane sector of the V-ATPase, seven are measured in three or more of the datasets collected here and five of those fall when the EMC is lost. Two of the three ER assembly factors fall with them. This page puts the subunits, their topology and their fold changes in one picture, so that a subunit can be followed from how it is built to how it behaves when the EMC is gone.</p>
+    <p class="lead">Of the thirteen genes that build the membrane sector of the V-ATPase, seven are measured in three or more of the datasets collected here and five of those fall when the EMC is lost. Two of the three ER assembly factors fall with them. This page puts the subunits, their topology and their fold changes in one picture, so that a subunit can be followed from how it is built to how it behaves when the EMC is gone. The proteomics cannot say at which step a subunit is lost, so the modules those topologies are built from are now being expressed one at a time and tested for insertion directly; the results so far are <a href="#insertion">below</a>, together with the modules still to be made.</p>
     <p class="small">Every gene name in the figure is a link to that protein's page. Hovering a square in a heat strip gives the dataset and the value.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
       <a class="btn" href="downloads/EMC_VATPase_figure.svg" download>Figure (SVG)</a>
@@ -51,7 +62,45 @@
       <span class="small" id="figstate">Loading the figure…</span></div>
     <div id="fig"></div>
     <div class="card-foot">
-      <b>A</b> The a subunit, drawn as eight TMDs with the length of each translocated segment marked. Three TMD pairs carry an exoplasmic loop of 50 aa or less, which is the geometry the EMC can insert; the TMD5–6 loop of 67 aa is long enough to need Sec61. <b>B</b> The other V0 subunits and the ER assembly factors. The two badge cells under each one give the mean log2 change over the conditions in which the EMC complex is lost, on the left, and over those in which it is altered or intact and therefore still present, on the right. The strip below them gives the value dataset by dataset, in the order set out in the key at the foot of the panel. <b>C</b> The order in which the parts come together, lumen up throughout, with ATP6AP1 and ATP6AP2 inside the c-ring rather than beside it.
+      <b>A</b> The a subunit, drawn as eight TMDs with the length of each translocated segment marked. Three TMD pairs carry an exoplasmic loop of 50 aa or less, which is the geometry the EMC can insert; the TMD3–4 loop of 67 aa is long enough to need Sec61. <b>B</b> The other V0 subunits and the ER assembly factors. Each dashed box is one module rather than one protein, so c and c″ each carry a single first or final TMD alongside an internal pair, and the two TMDs of e are boxed separately because the loop between them is cytosolic. The two badge cells under each protein give the mean log2 change over the conditions in which the EMC complex is lost, on the left, and over those in which it is altered or intact and therefore still present, on the right. The strip below them gives the value dataset by dataset, in the order set out in the key at the foot of the panel. <b>C</b> Each of those modules expressed on its own and tested for insertion, with the modules not yet made listed underneath. <b>D</b> The order in which the parts come together, lumen up throughout, with ATP6AP1 and ATP6AP2 inside the c-ring rather than beside it.
+    </div>
+  </section>
+
+  <section class="card" id="insertion">
+    <div class="card-head"><h2>Insertion of single modules</h2>
+      <span class="small" id="ins-state"></span></div>
+    <div class="pad" style="display:flex;flex-direction:column;gap:12px;padding-bottom:4px">
+      <p style="max-width:880px">A steady-state proteome reports how much of a protein survives, not the step at which it was lost. Nothing elsewhere on this page therefore separates a subunit that never enters the membrane from one that enters normally and is then degraded for want of a partner. That separation can be made directly, by taking the units the EMC model is built on, expressing each on its own, and asking first whether it inserts and then whether the EMC is required.</p>
+      <p style="max-width:880px">A module here is one such unit: a TMD pair joined by an exoplasmic loop of 50 amino acids or less, a first TMD whose exoplasmic N-terminal segment is short, or a final TMD with a short exoplasmic tail. Modules are cut from the same topology the <a href="ranking.html">Ranking</a> tab uses, so a result carries back to any protein in the atlas.</p>
+    </div>
+    <div class="tbox"><table class="t" style="min-width:900px">
+      <thead><tr><th>Protein</th><th>Module</th><th>Predicted</th><th>Result</th><th class="num">&Delta;Gapp</th><th>Note</th></tr></thead>
+      <tbody id="ins-rows"><tr><td colspan="6" class="loading">Loading…</td></tr></tbody>
+    </table></div>
+    <div class="card-foot">
+      <div class="ins-legend" id="ins-legend" style="margin-bottom:8px"></div>
+      <p id="ins-caveat"></p>
+    </div>
+  </section>
+
+  <section class="card pad" style="display:flex;flex-direction:column;gap:12px">
+    <h2>What the results show</h2>
+    <p style="max-width:880px">Geometry predicts insertion, and does not predict EMC dependence. In the a subunit the three pairs whose exoplasmic loops are 0, 43 and 3 amino acids all insert, and the one pair whose loop is 67 amino acids does not insert on its own, so the prediction drawn in panel A is right for all four. None of the three that insert requires the EMC. In c the three modules are one of each kind the model recognises, and each behaves differently: the first TMD does not insert on its own, the internal pair inserts without the EMC, and only the final TMD requires it. Hence an EMC-compatible geometry says whether a module can go in by itself, but not what puts it there. Two of the nine modules tested so far require the EMC.</p>
+    <p style="max-width:880px">Hydrophobicity does not order these modules either, and across c it runs against the expectation that the marginal TMDs are the ones needing help. The TMD4 that requires the EMC is the most hydrophobic of the four at a &Delta;Gapp of &minus;3.65, around the first percentile of internal TMDs across the human membrane proteome; TMD1, which does not insert at all, is the least hydrophobic at +2.96, the 93rd percentile of first TMDs. Three modules of one protein do not make a relationship, but the direction matches the absence of any correlation between transfer free energy and consensus score anywhere in the ranking.</p>
+    <p style="max-width:880px">One alternative reading of the two failures stays open. A module that does not insert on its own may be reporting on the module, or only on being expressed alone, since TMDs that flank it in the protein are absent from these constructs. The a subunit TMD3&ndash;4 pair is where that can be settled, by testing it with the TMDs that precede it in place.</p>
+    <p style="max-width:880px">TMEM199 inserts and requires the EMC. It is an ER assembly factor rather than a part of the enzyme, so this bears on how the factors themselves are made rather than on how V0 is built, and it is kept apart from the V0 result for that reason. A limitation applies to both factors: TMEM199 and VMA21 are mostly not glycosylated, so the readout behind their rows is weak. Their exoplasmic loops are 5 and 21 amino acids, and a sequon needs roughly 12 to 14 residues of lumenal chain to reach the active site of the oligosaccharyltransferase (Nilsson and von Heijne, <a href="https://doi.org/10.1016/S0021-9258(18)53389-5">10.1016/S0021-9258(18)53389-5</a>), so neither loop has the room. Lengthening a loop would remove the short exoplasmic loop that makes the module what it is, which argues for changing the readout rather than the construct. Whether the loop length is in fact the reason for the weak signal has not been tested.</p>
+  </section>
+
+  <section class="card" id="to-make">
+    <div class="card-head"><h2>Still to make</h2>
+      <span class="small">the rest of the same set, and what each one would settle</span></div>
+    <div class="tbox"><table class="t" style="min-width:900px">
+      <thead><tr><th>Protein</th><th>Modules</th><th>What it would settle</th></tr></thead>
+      <tbody id="todo-rows"><tr><td colspan="3" class="loading">Loading…</td></tr></tbody>
+    </table></div>
+    <div class="card-foot">
+      <p style="margin-bottom:6px">Open beyond the constructs themselves:</p>
+      <ul class="plain" id="todo-open"></ul>
     </div>
   </section>
 
@@ -97,7 +146,7 @@
 
   <section class="card pad" style="display:flex;flex-direction:column;gap:12px">
     <h2>Which step is affected</h2>
-    <p class="small" style="max-width:880px">A steady-state proteome reports the amount of a protein that survives, not the step at which it was lost. Three steps would each produce the pattern above, and the datasets collected here do not separate them.</p>
+    <p class="small" style="max-width:880px">A steady-state proteome reports the amount of a protein that survives, not the step at which it was lost. Three steps would each produce the pattern above, and the datasets collected here do not separate them. The first of the three is now being tested directly, module by module, under <a href="#insertion">insertion of single modules</a>; the predictions below are what each account requires of those tests.</p>
     <div class="stage">
       <div class="s"><div class="n">Step 1</div><h3>Insertion</h3>
         <p class="small">A subunit is not inserted into the ER membrane, and the unintegrated chain is degraded. Predicts that only subunits with EMC-compatible TMDs fall, and that the defect is visible in a cell-free insertion assay with no partners present.</p></div>
@@ -106,7 +155,7 @@
       <div class="s"><div class="n">Step 3</div><h3>Both</h3>
         <p class="small">The EMC inserts some subunits and holds others until their partner arrives. Predicts a split: insertion-dependent subunits rescued by a variant that does not need the EMC to insert, assembly-dependent ones not rescued.</p></div>
     </div>
-    <p class="small" style="max-width:880px">Partner co-variation does not discriminate, because subunits that are built together fall together under every account: ATP6V0A1 against ATP6V0D1 r = +0.97, ATP6AP1 against ATP6AP2 r = +0.88. Nor does hydrophobicity, which shows no correlation with the size of the change in any topology class.</p>
+    <p class="small" style="max-width:880px">Partner co-variation does not discriminate, because subunits that are built together fall together under every account: ATP6V0A1 against ATP6V0D1 r = +0.97, ATP6AP1 against ATP6AP2 r = +0.88. Nor does hydrophobicity, which shows no correlation with the size of the change in any topology class. On the evidence so far, step 1 holds for one module of c and for TMEM199, and the modules of the a subunit insert without the EMC, so whatever accounts for the loss of a1 is not its insertion.</p>
   </section>
 
 </div></main>
@@ -129,6 +178,47 @@ EMC.header('vatpase.html');
     document.getElementById('figstate').textContent = '';
   }
 })();
+
+// ---- insertion tests --------------------------------------------------------
+// Rendered from the same file panel C of the figure is built from, so the page
+// and the figure cannot report different results for the same module.
+(async () => {
+  const I = await EMC.getJSON('data/insertion.json'), e = EMC.esc;
+  const GLYPH = { indep: '', dep: 'E', none: '\u00d7', untested: '' };
+  const chip = r => `<span class="rchip"><span class="rdot r-${r}">${GLYPH[r]}</span>`
+    + `${e(I._results_short[r])}</span>`;
+  const num = v => (v > 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2);
+
+  document.getElementById('ins-state').textContent =
+    `${I.proteins.reduce((n, p) => n + p.modules.length, 0)} modules tested, as of ${I.date}`;
+  document.getElementById('ins-legend').innerHTML = Object.keys(I._results)
+    .map(r => `<span class="rchip"><span class="rdot r-${r}">${GLYPH[r]}</span>`
+      + `${e(I._results[r])}</span>`).join('');
+  document.getElementById('ins-caveat').textContent = I._caveat;
+
+  document.getElementById('ins-rows').innerHTML = I.proteins.map(p => p.modules.map((m, i) => {
+    const g = m.dg == null ? '' : (Array.isArray(m.dg) ? m.dg.map(num).join(' / ') : num(m.dg));
+    return `<tr>
+      ${i === 0 ? `<td class="gcell" rowspan="${p.modules.length}">`
+        + `<a href="protein.html?p=${e(p.key)}">${e(p.label)}</a>`
+        + `<div class="tiny" style="font-weight:400;max-width:190px;white-space:normal">${e(p.note)}</div></td>` : ''}
+      <td><b>${e(m.id)}</b><div class="tiny">${e(m.sub)}</div></td>
+      <td class="small">${m.predicted === 'emc' ? 'EMC' : 'Sec61'}</td>
+      <td>${chip(m.result)}</td>
+      <td class="num small">${g}</td>
+      <td class="small" style="min-width:230px">${e(m.note || '')}</td></tr>`;
+  }).join('')).join('');
+
+  document.getElementById('todo-rows').innerHTML = I.untested.map(u => `<tr>
+    <td><a href="protein.html?p=${e(u.key)}" style="font-weight:600">${e(u.label)}</a></td>
+    <td class="small" style="min-width:250px">${e(u.modules)}</td>
+    <td class="small" style="min-width:330px">${e(u.why)}</td></tr>`).join('');
+  document.getElementById('todo-open').innerHTML =
+    I.open.map(o => `<li>${e(o)}</li>`).join('');
+})().catch(err => {
+  document.getElementById('ins-rows').innerHTML =
+    `<tr><td colspan="6" class="loading">Could not load the insertion results (${EMC.esc(err.message)}).</td></tr>`;
+});
 
 (async () => {
   const [V, T] = await Promise.all([EMC.getJSON('data/vatpase.json'), TOPO.load()]);
